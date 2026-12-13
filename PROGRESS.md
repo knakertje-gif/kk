@@ -47,3 +47,10 @@
 - Added an FPS HUD module.
 - Added a lightweight notification queue and module-toggle notifications.
 - Added HUD rendering for notifications when enabled.
+
+
+## Cave inspection
+- Added CaveInspect: periodically scans nearby loaded chunks for underground cave-air positions.
+- Displays the nearest found positions and approximate distances in the HUD.
+- Scan radius and result count are configurable in ClickGUI.
+- Scan is bounded to a configurable 4–16 block radius and runs once per second while enabled.
