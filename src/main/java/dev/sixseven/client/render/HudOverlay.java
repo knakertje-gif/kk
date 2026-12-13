@@ -36,17 +36,20 @@ public final class HudOverlay {
                     Minecraft client = Minecraft.getInstance();
                     if (client.player == null || client.gui.hud.isHidden()) return;
 
+                    int[] radarY = {5};
+
                     SixSevenClient.MODULES.find("PlayerRadar")
                             .filter(PlayerRadarModule.class::isInstance)
                             .map(PlayerRadarModule.class::cast)
                             .filter(Module::isEnabled)
                             .ifPresent(module -> {
-                                int y = 5;
+                                int y = radarY[0];
                                 for (String line : module.visiblePlayers(client)) {
                                     int x = graphics.guiWidth() - client.font.width(line) - 5;
                                     graphics.text(client.font, line, x, y, 0xFFFFA6C9, true);
                                     y += client.font.lineHeight + 2;
                                 }
+                                radarY[0] = y;
                             });
 
                     SixSevenClient.MODULES.find("MobRadar")
@@ -54,12 +57,13 @@ public final class HudOverlay {
                             .map(MobRadarModule.class::cast)
                             .filter(Module::isEnabled)
                             .ifPresent(module -> {
-                                int y = 5;
+                                int y = radarY[0];
                                 for (String line : module.visibleMobs(client)) {
                                     int x = graphics.guiWidth() - client.font.width(line) - 5;
                                     graphics.text(client.font, line, x, y, 0xFF9FE0A8, true);
                                     y += client.font.lineHeight + 2;
                                 }
+                                radarY[0] = y;
                             });
 
                     SixSevenClient.MODULES.find("Coordinates")
@@ -208,7 +212,7 @@ public final class HudOverlay {
                                 .limit(arrayList.maxEntries.get().longValue())
                                 .toList();
 
-                        int y = 5;
+                        int y = radarY[0];
                         for (Module module : enabled) {
                             String label = module.name();
                             int x = graphics.guiWidth() - client.font.width(label) - 5;
