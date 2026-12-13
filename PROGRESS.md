@@ -25,3 +25,12 @@
 - Added a Fabric HUD overlay registration using the 26.4 extraction API.
 - Removed the placeholder movement modules from registration and source.
 - Added a basic ClickGUI opened with O; GUI is still being refined.
+
+
+## ClickGUI and settings
+- Added O key mapping to open the GUI.
+- Added category tabs, module toggles, settings controls, and a manual Save config button.
+- Coordinates has decimal precision and vertical offset settings.
+- ArrayList has a configurable maximum entry count.
+- Added en_us key mapping translations.
+- Build verification is still pending; the GitHub Actions workflow has not reported a run yet.
