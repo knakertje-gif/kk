@@ -3,13 +3,13 @@
 An independent Fabric client project targeting Minecraft 26.4.
 
 ## Current state
-The project currently registers 18 useful modules across HUD, render, player and world-information categories, alongside the modular client framework, ClickGUI, typed settings and JSON configuration. The complete current source passed GitHub Actions run #134 on Java 25 / Gradle 9.8.0. In-game testing is still pending.
+The project currently registers 20 useful modules across HUD, render, player and world-information categories, alongside the modular client framework, ClickGUI, typed settings and JSON configuration. The previous 18-module source passed GitHub Actions run #134 on Java 25 / Gradle 9.8.0. WorldTime and HeldItem have since been added and are awaiting a fresh build. In-game testing is still pending.
 
 ## Implemented features
 - ClickGUI with separate module selection and enable/disable controls.
 - Boolean and numeric setting editor.
 - Automatic config load/save plus manual Load and Save buttons.
-- HUD: Coordinates, ChunkInfo, DirectionHUD, LightLevel, ArrayList, ArmorHUD, FPS, Notifications, BlockInfo, InventoryHUD, PotionHUD.
+- HUD: Coordinates, ChunkInfo, DirectionHUD, LightLevel, ArrayList, ArmorHUD, FPS, Notifications, BlockInfo, InventoryHUD, PotionHUD, WorldTime, HeldItem.
 - Render information: PlayerRadar, MobRadar and Fullbright.
 - Player utility: AutoTool.
 - World tools: CaveInspect, SpawnerFinder, StorageFinder.
