@@ -44,3 +44,8 @@
 ### Direction HUD
 - Added a cardinal direction readout based on the player's yaw.
 - Added configurable vertical positioning.
+
+
+### Light level HUD
+- Added LightLevel to show block and sky light at the player's current block position.
+- Added configurable vertical positioning.
