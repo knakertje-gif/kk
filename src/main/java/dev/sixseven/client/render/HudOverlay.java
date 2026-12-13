@@ -8,6 +8,7 @@ import dev.sixseven.client.module.impl.CoordinatesModule;
 import dev.sixseven.client.module.impl.CaveInspectModule;
 import dev.sixseven.client.module.impl.FPSModule;
 import dev.sixseven.client.module.impl.NotificationsModule;
+import dev.sixseven.client.module.impl.SpawnerFinderModule;
 import dev.sixseven.client.notification.NotificationManager;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
@@ -72,6 +73,21 @@ public final class HudOverlay {
                                             distance, pos.getX(), pos.getY(), pos.getZ());
                                     y -= client.font.lineHeight + 2;
                                     graphics.text(client.font, line, 5, y, 0xFF8FE3B0, true);
+                                }
+                            });
+
+                    SixSevenClient.MODULES.find("SpawnerFinder")
+                            .filter(SpawnerFinderModule.class::isInstance)
+                            .map(SpawnerFinderModule.class::cast)
+                            .filter(Module::isEnabled)
+                            .ifPresent(module -> {
+                                int y = graphics.guiHeight() - 12;
+                                for (var pos : module.results()) {
+                                    double distance = Math.sqrt(pos.distSqr(client.player.blockPosition()));
+                                    String line = String.format("Spawner %.0f m  %d %d %d",
+                                            distance, pos.getX(), pos.getY(), pos.getZ());
+                                    y -= client.font.lineHeight + 2;
+                                    graphics.text(client.font, line, 5, y, 0xFFFFC46B, true);
                                 }
                             });
 
