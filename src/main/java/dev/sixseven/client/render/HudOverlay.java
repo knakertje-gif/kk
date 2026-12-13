@@ -18,6 +18,8 @@ import dev.sixseven.client.module.impl.MobRadarModule;
 import dev.sixseven.client.module.impl.SpawnerFinderModule;
 import dev.sixseven.client.module.impl.StorageFinderModule;
 import dev.sixseven.client.module.impl.BlockInfoModule;
+import dev.sixseven.client.module.impl.WorldTimeModule;
+import dev.sixseven.client.module.impl.HeldItemModule;
 import dev.sixseven.client.notification.NotificationManager;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
@@ -130,6 +132,27 @@ public final class HudOverlay {
                                             0xFFE7EAF2, true);
                                     x += client.font.width(label) + 12;
                                 }
+                            });
+
+                    SixSevenClient.MODULES.find("WorldTime")
+                            .filter(WorldTimeModule.class::isInstance)
+                            .map(WorldTimeModule.class::cast)
+                            .filter(Module::isEnabled)
+                            .ifPresent(module -> {
+                                String text = module.hudText(client);
+                                if (!text.isEmpty()) graphics.text(client.font, text,
+                                        5, module.yOffset.get().intValue(), 0xFFE6D58A, true);
+                            });
+
+                    SixSevenClient.MODULES.find("HeldItem")
+                            .filter(HeldItemModule.class::isInstance)
+                            .map(HeldItemModule.class::cast)
+                            .filter(Module::isEnabled)
+                            .ifPresent(module -> {
+                                String text = module.hudText(client);
+                                if (!text.isEmpty()) graphics.text(client.font, text,
+                                        5, graphics.guiHeight() - module.yOffset.get().intValue(),
+                                        0xFFFFFFFF, true);
                             });
 
                     SixSevenClient.MODULES.find("PotionHUD")
