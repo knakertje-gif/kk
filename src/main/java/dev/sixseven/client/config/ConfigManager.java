@@ -29,7 +29,6 @@ public final class ConfigManager {
         for (Module module : modules.all()) {
             JsonObject entry = new JsonObject();
             entry.addProperty("enabled", module.isEnabled());
-            entry.addProperty("keybind", module.keybind());
             JsonObject settings = new JsonObject();
             for (Setting<?> setting : module.settings()) settings.add(setting.name(), setting.toJson());
             entry.add("settings", settings);
@@ -48,9 +47,6 @@ public final class ConfigManager {
             JsonElement raw = root.get(module.name());
             if (raw == null || !raw.isJsonObject()) continue;
             JsonObject entry = raw.getAsJsonObject();
-            if (entry.has("keybind") && entry.get("keybind").isJsonPrimitive()) {
-                module.setKeybind(entry.get("keybind").getAsInt());
-            }
             JsonElement settingsRaw = entry.get("settings");
             if (settingsRaw != null && settingsRaw.isJsonObject()) {
                 JsonObject settings = settingsRaw.getAsJsonObject();
