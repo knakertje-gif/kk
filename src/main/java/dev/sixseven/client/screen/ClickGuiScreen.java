@@ -15,12 +15,26 @@ import net.minecraft.network.chat.Component;
 public final class ClickGuiScreen extends Screen {
     private Category selectedCategory = Category.HUD;
     private Module selectedModule;
-    private static final int PANEL_WIDTH = 640;
-    private static final int PANEL_HEIGHT = 460;
-    private static final int TAB_WIDTH = 96;
+    private static final int MARGIN = 8;
 
     public ClickGuiScreen() {
-        super(Component.literal("SixSeven Rebuilt 0.2.0"));
+        super(Component.literal("SixSeven Rebuilt 0.2.1"));
+    }
+
+    private int panelWidth() {
+        return Math.max(240, Math.min(640, width - MARGIN * 2));
+    }
+
+    private int panelHeight() {
+        return Math.max(220, Math.min(460, height - MARGIN * 2));
+    }
+
+    private int left() {
+        return (width - panelWidth()) / 2;
+    }
+
+    private int top() {
+        return (height - panelHeight()) / 2;
     }
 
     @Override
@@ -31,24 +45,33 @@ public final class ClickGuiScreen extends Screen {
     @Override
     protected void rebuildWidgets() {
         clearWidgets();
-        int left = (width - PANEL_WIDTH) / 2;
-        int top = (height - PANEL_HEIGHT) / 2;
+        int panelWidth = panelWidth();
+        int left = left();
+        int top = top();
+        int tabGap = 4;
+        int tabWidth = (panelWidth - 32 - tabGap * 2) / 3;
+        int tabIndex = 0;
 
-        int tabX = left + 12;
         for (Category category : Category.values()) {
             if (category == Category.MOVEMENT) continue;
             final Category target = category;
-            addRenderableWidget(Button.builder(Component.literal(
-                    (selectedCategory == category ? "[ " : "") + category.displayName()
-                            + (selectedCategory == category ? " ]" : "")), button -> {
+            int column = tabIndex % 3;
+            int row = tabIndex / 3;
+            int tabX = left + 12 + column * (tabWidth + tabGap);
+            int tabY = top + 38 + row * 25;
+            String label = (selectedCategory == category ? "* " : "") + category.displayName();
+            addRenderableWidget(Button.builder(Component.literal(label), button -> {
                 selectedCategory = target;
                 selectedModule = null;
                 rebuildWidgets();
-            }).bounds(tabX, top + 38, TAB_WIDTH, 22).build());
-            tabX += TAB_WIDTH + 5;
+            }).bounds(tabX, tabY, tabWidth, 21).build());
+            tabIndex++;
         }
 
-        int rowY = top + 94;
+        int contentTop = top + 100;
+        int split = left + panelWidth / 2;
+        int nameWidth = Math.max(90, panelWidth / 2 - 42);
+        int rowY = contentTop;
         for (Module module : SixSevenClient.MODULES.inCategory(selectedCategory)) {
             final Module targetModule = module;
             addRenderableWidget(Button.builder(
@@ -57,7 +80,7 @@ public final class ClickGuiScreen extends Screen {
                         selectedModule = targetModule;
                         rebuildWidgets();
                     }
-            ).bounds(left + 16, rowY, 190, 22).build());
+            ).bounds(left + 12, rowY, nameWidth, 20).build());
 
             addRenderableWidget(Button.builder(
                     Component.literal(module.isEnabled() ? "ON" : "OFF"),
@@ -65,41 +88,45 @@ public final class ClickGuiScreen extends Screen {
                         targetModule.toggle(Minecraft.getInstance());
                         rebuildWidgets();
                     }
-            ).bounds(left + 212, rowY, 64, 22).build());
-            rowY += 27;
+            ).bounds(left + 18 + nameWidth, rowY, 54, 20).build());
+            rowY += 23;
         }
 
         if (selectedModule != null) {
-            int settingY = top + 94;
+            int settingY = contentTop;
+            int settingX = split + 8;
+            int settingWidth = Math.max(80, left + panelWidth - settingX - 12);
             for (Setting<?> setting : selectedModule.settings()) {
                 String value = settingValue(setting);
                 addRenderableWidget(Button.builder(Component.literal(setting.name() + ": " + value), button -> {
                     changeSetting(setting);
                     rebuildWidgets();
-                }).bounds(left + 310, settingY, 310, 22).build());
-                settingY += 27;
+                }).bounds(settingX, settingY, settingWidth, 20).build());
+                settingY += 23;
             }
         }
 
-        addRenderableWidget(Button.builder(Component.literal("Load config"), button -> {
+        int footerY = top + panelHeight() - 30;
+        int footerWidth = Math.max(55, (panelWidth - 40) / 3);
+        addRenderableWidget(Button.builder(Component.literal("Load"), button -> {
             try {
                 SixSevenClient.CONFIG.load();
                 rebuildWidgets();
             } catch (java.io.IOException exception) {
                 SixSevenClient.LOGGER.error("Could not load config", exception);
             }
-        }).bounds(left + PANEL_WIDTH - 310, top + PANEL_HEIGHT - 34, 96, 22).build());
+        }).bounds(left + 12, footerY, footerWidth, 20).build());
 
-        addRenderableWidget(Button.builder(Component.literal("Save config"), button -> {
+        addRenderableWidget(Button.builder(Component.literal("Save"), button -> {
             try {
                 SixSevenClient.CONFIG.save();
             } catch (java.io.IOException exception) {
                 SixSevenClient.LOGGER.error("Could not save config", exception);
             }
-        }).bounds(left + PANEL_WIDTH - 208, top + PANEL_HEIGHT - 34, 96, 22).build());
+        }).bounds(left + 20 + footerWidth, footerY, footerWidth, 20).build());
 
         addRenderableWidget(Button.builder(Component.literal("Close"), button -> onClose())
-                .bounds(left + PANEL_WIDTH - 106, top + PANEL_HEIGHT - 34, 94, 22).build());
+                .bounds(left + 28 + footerWidth * 2, footerY, footerWidth, 20).build());
     }
 
     private static String settingValue(Setting<?> setting) {
@@ -120,33 +147,32 @@ public final class ClickGuiScreen extends Screen {
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics) {
         super.extractBackground(graphics);
-        int left = (width - PANEL_WIDTH) / 2;
-        int top = (height - PANEL_HEIGHT) / 2;
-        graphics.fill(left, top, left + PANEL_WIDTH, top + PANEL_HEIGHT, 0xE6101420);
-        graphics.fill(left, top, left + PANEL_WIDTH, top + 4, 0xFF8A5CFF);
-        graphics.fill(left + 12, top + 68, left + PANEL_WIDTH - 12, top + 70, 0xFF394158);
+        int left = left();
+        int top = top();
+        int panelWidth = panelWidth();
+        int panelHeight = panelHeight();
+        graphics.fill(left, top, left + panelWidth, top + panelHeight, 0xE6101420);
+        graphics.fill(left, top, left + panelWidth, top + 4, 0xFF8A5CFF);
+        graphics.fill(left + 12, top + 91, left + panelWidth - 12, top + 93, 0xFF394158);
     }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics) {
-        int left = (width - PANEL_WIDTH) / 2;
-        int top = (height - PANEL_HEIGHT) / 2;
+        int left = left();
+        int top = top();
+        int panelWidth = panelWidth();
         super.extractRenderState(graphics);
-        graphics.text(font, "SIXSEVEN REBUILT  |  v0.2.0", left + 16, top + 14, 0xFFFFFFFF, true);
-        graphics.text(font, "CATEGORIES", left + 16, top + 27, 0xFFB8C0D4, false);
-        graphics.text(font, selectedCategory.displayName() + " modules  ("
+        graphics.text(font, "SIXSEVEN REBUILT  |  v0.2.1", left + 12, top + 12, 0xFFFFFFFF, true);
+        graphics.text(font, "CATEGORIES  -  choose a tab", left + 12, top + 25, 0xFFB8C0D4, false);
+        graphics.text(font, selectedCategory.displayName() + " modules ("
                 + SixSevenClient.MODULES.inCategory(selectedCategory).size() + ")",
-                left + 16, top + 78, 0xFFFFFFFF, true);
-        graphics.text(font, "Select a category above to view its modules.", left + 310, top + 80,
-                0xFF8992A8, false);
-        if (SixSevenClient.MODULES.inCategory(selectedCategory).isEmpty()) {
-            graphics.text(font, "No modules in this category.", left + 16, top + 110, 0xFF8992A8, false);
-        }
+                left + 12, top + 79, 0xFFFFFFFF, true);
         if (selectedModule != null && selectedModule.settings().isEmpty()) {
-            graphics.text(font, "No settings for this module.", left + 310, top + 110, 0xFF8992A8, false);
+            graphics.text(font, "No settings for this module.", left + panelWidth / 2 + 8,
+                    top + 104, 0xFF8992A8, false);
         }
-        graphics.text(font, "O = open/close    |    Click a module name to inspect settings",
-                left + 16, top + PANEL_HEIGHT - 22, 0xFF8992A8, false);
+        graphics.text(font, "O = open/close  |  Select a module to view settings",
+                left + 12, top + panelHeight() - 20, 0xFF8992A8, false);
     }
 
     @Override
