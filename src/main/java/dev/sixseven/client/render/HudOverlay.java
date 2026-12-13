@@ -12,6 +12,7 @@ import dev.sixseven.client.module.impl.FPSModule;
 import dev.sixseven.client.module.impl.InventoryHUDModule;
 import dev.sixseven.client.module.impl.LightLevelModule;
 import dev.sixseven.client.module.impl.NotificationsModule;
+import dev.sixseven.client.module.impl.PotionHUDModule;
 import dev.sixseven.client.module.impl.PlayerRadarModule;
 import dev.sixseven.client.module.impl.MobRadarModule;
 import dev.sixseven.client.module.impl.SpawnerFinderModule;
@@ -128,6 +129,18 @@ public final class HudOverlay {
                                     graphics.text(client.font, label, x, y,
                                             0xFFE7EAF2, true);
                                     x += client.font.width(label) + 12;
+                                }
+                            });
+
+                    SixSevenClient.MODULES.find("PotionHUD")
+                            .filter(PotionHUDModule.class::isInstance)
+                            .map(PotionHUDModule.class::cast)
+                            .filter(Module::isEnabled)
+                            .ifPresent(module -> {
+                                int y = module.yOffset.get().intValue();
+                                for (String line : module.effectLines(client)) {
+                                    graphics.text(client.font, line, 5, y, 0xFFB8A7FF, true);
+                                    y += client.font.lineHeight + 2;
                                 }
                             });
 
