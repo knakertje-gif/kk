@@ -49,3 +49,8 @@
 ### Light level HUD
 - Added LightLevel to show block and sky light at the player's current block position.
 - Added configurable vertical positioning.
+
+
+### Mob radar
+- Added MobRadar to list nearby loaded mobs and their distances.
+- Added configurable search radius and maximum result count.
