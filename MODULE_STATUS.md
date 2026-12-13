@@ -5,7 +5,7 @@ Status meanings:
 - **Build verified** — compiled successfully in GitHub Actions for the recorded commit.
 - **In-game tested** — behavior checked in a running Minecraft client.
 
-## Implemented — build verified
+## Implemented — pending fresh build
 
 | Module | Category | Description |
 |---|---|---|
@@ -28,7 +28,7 @@ Status meanings:
 | SpawnerFinder | World | Nearby spawner locations |
 | StorageFinder | World | Nearby chests, barrels, and shulker boxes |
 
-The full current source set passed GitHub Actions at commit `5e36417` (run #122, Java 25 / Gradle 9.8.0). The subsequent commit only corrected this status document. No in-game testing has been performed.
+The previous source set passed GitHub Actions at commit `5e36417` (run #122, Java 25 / Gradle 9.8.0). PotionHUD and its registry/render integration were added afterwards and need a fresh build. No in-game testing has been performed.
 
 ## Next priorities
 - Render: PlayerESP, MobESP, BlockESP, Tracers, CaveFinder, ChunkFinder, Nametags.
