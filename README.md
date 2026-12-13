@@ -3,7 +3,7 @@
 An independent Fabric client project targeting Minecraft 26.4.
 
 ## Current state
-The project currently registers 18 useful modules across HUD, render, player and world-information categories, alongside the modular client framework, ClickGUI, typed settings and JSON configuration. The previous source set passed GitHub Actions on Java 25 / Gradle 9.8.0; the latest PotionHUD addition needs a fresh build. In-game testing is still pending.
+The project currently registers 18 useful modules across HUD, render, player and world-information categories, alongside the modular client framework, ClickGUI, typed settings and JSON configuration. The complete current source passed GitHub Actions run #134 on Java 25 / Gradle 9.8.0. In-game testing is still pending.
 
 ## Implemented features
 - ClickGUI with separate module selection and enable/disable controls.
@@ -42,4 +42,3 @@ The repository includes the Gradle wrapper distribution properties; generate the
 - Click a module name to select it and show its settings.
 - Use the adjacent **ON/OFF** button to toggle it.
 - Use **Load** and **Save** to manage the default config.
-
