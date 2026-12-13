@@ -60,3 +60,8 @@
 - Added SpawnerFinder for nearby mob spawners in already-loaded chunks.
 - Results are sorted by distance and displayed with coordinates.
 - Scan radius and result count are configurable; scan interval is two seconds.
+
+
+## Chunk information
+- Added ChunkInfo HUD showing chunk coordinates and local block coordinates.
+- Added a configurable vertical position.
