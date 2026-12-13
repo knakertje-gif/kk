@@ -2,15 +2,21 @@
 
 An independent Fabric client project targeting Minecraft 26.4.
 
-> Development status: early functional foundation. The GUI, typed settings, JSON configuration, HUD overlays, and CaveInspect are implemented in source. The project has **not yet been build-verified or tested in-game**.
+## Current state
+The project has a modular client framework, ClickGUI, typed settings, JSON configuration, and a set of useful HUD and world-information modules. The initial CI build passed, but the latest additions still need a fresh build and in-game testing.
+
+## Implemented features
+- ClickGUI with separate module selection and enable/disable controls.
+- Boolean and numeric setting editor.
+- Automatic config load/save plus manual Load and Save buttons.
+- HUD: Coordinates, ChunkInfo, ArrayList, ArmorHUD, FPS, Notifications, BlockInfo, InventoryHUD.
+- Render information: PlayerRadar.
+- World tools: CaveInspect, SpawnerFinder, StorageFinder.
+
+See [MODULE_STATUS.md](MODULE_STATUS.md) for per-module verification status and [PROGRESS.md](PROGRESS.md) for the development log.
 
 ## Scope
-- Useful render, information, world-inspection, and HUD utilities.
-- Modular client architecture with explicit lifecycle and typed settings.
-- Clean ClickGUI, module toggles, settings editor, and configuration persistence.
-- Features are tracked honestly in [MODULE_STATUS.md](MODULE_STATUS.md).
-
-Automated attack and weapon-use features, additional movement modules, and novelty toggles are outside the current scope.
+Prioritize useful render, information, player, world and HUD tools. Additional movement and novelty modules are not required. Automated attack and weapon-use modules are not part of this project.
 
 ## Toolchain
 - Minecraft 26.4
@@ -28,13 +34,11 @@ gradle wrapper --gradle-version 9.8.0
 ./gradlew build
 ```
 
-The repository contains the wrapper distribution properties. Generate the platform wrapper scripts and wrapper JAR locally with the command above.
+The repository includes the Gradle wrapper distribution properties; generate the platform wrapper scripts and wrapper JAR locally if needed.
 
 ## Controls
 - **O** — open ClickGUI (rebindable in Minecraft Controls).
-- Click a module to toggle it.
-- Select a module to edit its settings.
+- Click a module name to select it and show its settings.
+- Use the adjacent **ON/OFF** button to toggle it.
 - Use **Load** and **Save** to manage the default config.
 
-## Current status
-See [MODULE_STATUS.md](MODULE_STATUS.md) and [PROGRESS.md](PROGRESS.md).
