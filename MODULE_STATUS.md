@@ -5,9 +5,9 @@ Status meanings:
 - **Build verified** — compiled successfully in GitHub Actions for the recorded commit.
 - **In-game tested** — behavior checked in a running Minecraft client.
 
-## Build verified — in-game testing pending
+## Implemented — awaiting fresh build
 
-All 18 modules below are present in the source set that passed GitHub Actions run #134 (Java 25 / Gradle 9.8.0).
+The original 18 modules below passed GitHub Actions run #134 (Java 25 / Gradle 9.8.0). WorldTime and HeldItem were added after that run and are awaiting a fresh build.
 
 | Module | Category | Description |
 |---|---|---|
@@ -22,6 +22,8 @@ All 18 modules below are present in the source set that passed GitHub Actions ru
 | BlockInfo | HUD | Targeted block name and coordinates |
 | InventoryHUD | HUD | Hotbar item names and counts |
 | PotionHUD | HUD | Active effect names and timers |
+| WorldTime | HUD | In-game time and current world day |
+| HeldItem | HUD | Selected hotbar item, stack count and durability |
 | PlayerRadar | Render | Nearby player names and distances |
 | MobRadar | Render | Nearby mob names and distances |
 | Fullbright | Render | Temporarily raises client gamma |
@@ -30,7 +32,7 @@ All 18 modules below are present in the source set that passed GitHub Actions ru
 | SpawnerFinder | World | Nearby spawner locations |
 | StorageFinder | World | Nearby chests, barrels, and shulker boxes |
 
-**Verification:** GitHub Actions run #134 completed successfully at commit `9ecb0f1`, using Java 25 / Gradle 9.8.0. No in-game testing has been performed.
+**Verification:** GitHub Actions run #134 completed successfully at commit `9ecb0f1`, using Java 25 / Gradle 9.8.0, for the original 18-module source. The two newest HUD modules require a fresh CI build. No in-game testing has been performed.
 
 ## Next priorities
 - Render: PlayerESP, MobESP, BlockESP, Tracers, CaveFinder, ChunkFinder, Nametags.
