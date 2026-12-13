@@ -5,9 +5,9 @@ Status meanings:
 - **Build verified** — compiled successfully in GitHub Actions for the recorded commit.
 - **In-game tested** — behavior checked in a running Minecraft client.
 
-## Implemented — build verification pending
+## Build verified — in-game testing pending
 
-All 20 modules below are implemented in source. A previous CI configuration masked Gradle failures; a successful Gradle build has not yet been confirmed.
+All 20 modules below passed the corrected GitHub Actions build (run #167, Java 25 / Gradle 9.8.0).
 
 | Module | Category | Description |
 |---|---|---|
@@ -22,7 +22,7 @@ All 20 modules below are implemented in source. A previous CI configuration mask
 | BlockInfo | HUD | Targeted block name and coordinates |
 | InventoryHUD | HUD | Hotbar item names and counts |
 | PotionHUD | HUD | Active effect names and timers |
-| WorldTime | HUD | In-game time and current world day |
+| WorldTime | HUD | Elapsed world-tick clock and estimated day count |
 | HeldItem | HUD | Selected hotbar item, stack count and durability |
 | PlayerRadar | Render | Nearby player names and distances |
 | MobRadar | Render | Nearby mob names and distances |
@@ -32,7 +32,7 @@ All 20 modules below are implemented in source. A previous CI configuration mask
 | SpawnerFinder | World | Nearby spawner locations |
 | StorageFinder | World | Nearby chests, barrels, and shulker boxes |
 
-**Verification:** Pending a successful Gradle build with corrected CI exit-code handling. No in-game testing has been performed.
+**Verification:** GitHub Actions run #167 completed successfully at commit `ccae30b`. The compiled JAR and sources JAR were uploaded as workflow artifacts. No in-game testing has been performed.
 
 ## Next priorities
 - Render: PlayerESP, MobESP, BlockESP, Tracers, CaveFinder, ChunkFinder, Nametags.
