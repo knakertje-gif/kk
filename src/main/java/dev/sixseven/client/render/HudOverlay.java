@@ -8,6 +8,7 @@ import dev.sixseven.client.module.impl.CoordinatesModule;
 import dev.sixseven.client.module.impl.ChunkInfoModule;
 import dev.sixseven.client.module.impl.CaveInspectModule;
 import dev.sixseven.client.module.impl.FPSModule;
+import dev.sixseven.client.module.impl.InventoryHUDModule;
 import dev.sixseven.client.module.impl.NotificationsModule;
 import dev.sixseven.client.module.impl.SpawnerFinderModule;
 import dev.sixseven.client.module.impl.StorageFinderModule;
@@ -62,6 +63,25 @@ public final class HudOverlay {
                             .filter(Module::isEnabled)
                             .ifPresent(module -> graphics.text(client.font, client.getFps() + " FPS",
                                     5, module.yOffset.get().intValue(), 0xFFFFFFFF, true));
+
+                    SixSevenClient.MODULES.find("InventoryHUD")
+                            .filter(InventoryHUDModule.class::isInstance)
+                            .map(InventoryHUDModule.class::cast)
+                            .filter(Module::isEnabled)
+                            .ifPresent(module -> {
+                                int slots = module.maxSlots.get().intValue();
+                                int y = graphics.guiHeight() - module.yOffset.get().intValue();
+                                for (int i = 0; i < slots; i++) {
+                                    ItemStack stack = client.player.getInventory().getItem(i);
+                                    if (stack.isEmpty()) continue;
+                                    String label = stack.getHoverName().getString()
+                                            + (stack.getCount() > 1 ? " x" + stack.getCount() : "");
+                                    int x = 5;
+                                    graphics.text(client.font, label, x, y,
+                                            0xFFE7EAF2, true);
+                                    y -= client.font.lineHeight + 2;
+                                }
+                            });
 
                     SixSevenClient.MODULES.find("ArmorHUD")
                             .filter(ArmorHUDModule.class::isInstance)
