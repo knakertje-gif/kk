@@ -1,4 +1,4 @@
-name: Build and verify
+name: Build and verify modules
 
 on:
   push:
