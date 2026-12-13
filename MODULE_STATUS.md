@@ -17,6 +17,7 @@ Status meanings:
 | FPS | HUD | Implemented |
 | Notifications | HUD | Implemented |
 | CaveInspect | World | Implemented |
+| SpawnerFinder | World | Implemented |
 
 ## Prioritized next
 
