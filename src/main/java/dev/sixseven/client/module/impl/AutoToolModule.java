@@ -24,7 +24,7 @@ public final class AutoToolModule extends Module {
 
         var state = client.level.getBlockState(hit.getBlockPos());
         float bestSpeed = 1.0F;
-        int bestSlot = client.player.getInventory().selected;
+        int bestSlot = client.player.getInventory().getSelectedSlot();
 
         for (int slot = 0; slot < 9; slot++) {
             var stack = client.player.getInventory().getItem(slot);
