@@ -9,7 +9,7 @@ The project has a modular client framework, ClickGUI, typed settings, JSON confi
 - ClickGUI with separate module selection and enable/disable controls.
 - Boolean and numeric setting editor.
 - Automatic config load/save plus manual Load and Save buttons.
-- HUD: Coordinates, ChunkInfo, DirectionHUD, ArrayList, ArmorHUD, FPS, Notifications, BlockInfo, InventoryHUD.
+- HUD: Coordinates, ChunkInfo, DirectionHUD, LightLevel, ArrayList, ArmorHUD, FPS, Notifications, BlockInfo, InventoryHUD.
 - Render information: PlayerRadar and Fullbright.
 - World tools: CaveInspect, SpawnerFinder, StorageFinder.
 
