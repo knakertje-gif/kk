@@ -27,3 +27,9 @@
 - Added InventoryHUD with configurable hotbar slot count and vertical offset.
 - Displays non-empty hotbar slots with item names and stack counts.
 - Added it to the module registry and HUD renderer.
+
+
+### Player radar
+- Added PlayerRadar to list other currently loaded players by distance.
+- Added configurable maximum distance and result count.
+- Uses the client-side player list; it does not request or fetch remote server data.
