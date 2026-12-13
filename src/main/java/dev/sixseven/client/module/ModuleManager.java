@@ -6,6 +6,7 @@ import dev.sixseven.client.module.impl.CoordinatesModule;
 import dev.sixseven.client.module.impl.CaveInspectModule;
 import dev.sixseven.client.module.impl.FPSModule;
 import dev.sixseven.client.module.impl.NotificationsModule;
+import dev.sixseven.client.module.impl.SpawnerFinderModule;
 import net.minecraft.client.Minecraft;
 
 import java.util.ArrayList;
@@ -23,6 +24,7 @@ public final class ModuleManager {
         register(new FPSModule());
         register(new NotificationsModule());
         register(new CaveInspectModule());
+        register(new SpawnerFinderModule());
     }
 
     public void register(Module module) {
