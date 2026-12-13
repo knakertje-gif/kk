@@ -76,3 +76,8 @@
 - GitHub Actions run #122 passed at commit `5e36417`.
 - The passing build includes the current source for all 17 registered modules, the ClickGUI and configuration updates.
 - No in-game testing has been performed; runtime behavior still needs a client-side test.
+
+
+### Potion HUD
+- Added PotionHUD with active effect names, amplifier levels and remaining durations.
+- Added configurable maximum effect count and vertical position.
