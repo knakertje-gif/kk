@@ -98,9 +98,11 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics) {
-        super.extractRenderState(graphics);
         int left = (width - PANEL_WIDTH) / 2;
         int top = (height - PANEL_HEIGHT) / 2;
+        graphics.fill(left, top, left + PANEL_WIDTH, top + PANEL_HEIGHT, 0xD9101420);
+        graphics.fill(left, top, left + PANEL_WIDTH, top + 3, 0xFF8A5CFF);
+        super.extractRenderState(graphics);
         graphics.text(font, "SIXSEVEN REBUILT", left + 14, top + 12, 0xFFFFFFFF, true);
         graphics.text(font, selectedCategory.displayName() + " modules", left + 14, top + 62, 0xFFB8C0D4, false);
         if (SixSevenClient.MODULES.inCategory(selectedCategory).isEmpty()) {
