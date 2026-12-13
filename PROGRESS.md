@@ -18,3 +18,10 @@
 - Movement and novelty/low-value modules are not active priorities.
 - Keep the two existing movement modules in the bootstrap for now; do not expand that category.
 - Prioritize useful combat, render/information, player, world, essential HUD, and core-client systems.
+
+
+## HUD foundation
+- Added Coordinates and ArrayList HUD modules.
+- Added a Fabric HUD overlay registration using the 26.4 extraction API.
+- Removed the placeholder movement modules from registration and source.
+- Added a basic ClickGUI opened with O; GUI is still being refined.
