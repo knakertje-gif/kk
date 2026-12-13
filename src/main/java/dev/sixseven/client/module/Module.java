@@ -1,7 +1,7 @@
 package dev.sixseven.client.module;
 
 import dev.sixseven.client.setting.Setting;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -34,22 +34,22 @@ public abstract class Module {
         return setting;
     }
 
-    public final void setEnabled(boolean enabled, MinecraftClient client) {
+    public final void setEnabled(boolean enabled, Minecraft client) {
         if (this.enabled == enabled) return;
         this.enabled = enabled;
         if (enabled) onEnable(client);
         else onDisable(client);
     }
 
-    public final void toggle(MinecraftClient client) {
+    public final void toggle(Minecraft client) {
         setEnabled(!enabled, client);
     }
 
-    public final void tick(MinecraftClient client) {
+    public final void tick(Minecraft client) {
         if (enabled) onTick(client);
     }
 
-    protected void onEnable(MinecraftClient client) {}
-    protected void onDisable(MinecraftClient client) {}
-    protected void onTick(MinecraftClient client) {}
+    protected void onEnable(Minecraft client) {}
+    protected void onDisable(Minecraft client) {}
+    protected void onTick(Minecraft client) {}
 }
