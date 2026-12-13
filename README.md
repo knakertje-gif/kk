@@ -3,7 +3,7 @@
 An independent Fabric client project targeting Minecraft 26.4.
 
 ## Current state
-The project currently registers 20 useful modules across HUD, render, player and world-information categories, alongside the modular client framework, ClickGUI, typed settings and JSON configuration. The complete current 20-module source passed GitHub Actions run #141 on Java 25 / Gradle 9.8.0. In-game testing is still pending.
+The project currently registers 20 useful modules across HUD, render, player and world-information categories, alongside the modular client framework, ClickGUI, typed settings and JSON configuration. The current 20-module source is committed. A previous CI configuration masked Gradle failures; the workflow and Fabric Loom repository settings are being corrected, and a true build verification is pending.
 
 ## Implemented features
 - ClickGUI with separate module selection and enable/disable controls.
