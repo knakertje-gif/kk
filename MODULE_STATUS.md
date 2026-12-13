@@ -5,7 +5,7 @@ Status meanings:
 - **Build verified** — compiled successfully in GitHub Actions for the recorded commit.
 - **In-game tested** — behavior checked in a running Minecraft client.
 
-## Implemented — pending in-game testing
+## Implemented — pending fresh build / in-game testing
 
 | Module | Category | Description |
 |---|---|---|
@@ -15,18 +15,19 @@ Status meanings:
 | ArmorHUD | HUD | Equipped armor durability percentages |
 | FPS | HUD | Frame rate |
 | Notifications | HUD | Module toggle notifications |
-| BlockInfo | HUD | Targeted block name and coordinates |\n| InventoryHUD | HUD | Hotbar item names and counts |\n| PlayerRadar | Render | Nearby player names and distances |
+| BlockInfo | HUD | Targeted block name and coordinates |
+| InventoryHUD | HUD | Hotbar item names and counts |
+| PlayerRadar | Render | Nearby player names and distances |
 | CaveInspect | World | Nearby underground cave-air positions |
 | SpawnerFinder | World | Nearby spawner locations |
 | StorageFinder | World | Nearby chests, barrels, and shulker boxes |
 
-The project build passed in GitHub Actions at commit `ab68042` before the latest information-module additions. The latest changes require a fresh CI run before they can be marked build-verified.
+The baseline build passed in GitHub Actions at commit `ab68042`. The later additions and GUI changes have not yet been included in a confirmed passing build. No in-game testing has been performed.
 
 ## Next priorities
 - Render: PlayerESP, MobESP, BlockESP, Tracers, Fullbright, CaveFinder, ChunkFinder, Nametags.
 - Player: FastUse, ElytraSwap, InventoryTotem.
 - World: RegionMap, DebugHoleESP, SusChunkFinder.
-- HUD: InventoryHUD.
 - Core: keybind editor, named config profiles, friends list.
 
 ## Excluded
