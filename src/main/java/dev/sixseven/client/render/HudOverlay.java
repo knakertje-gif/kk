@@ -25,18 +25,20 @@ public final class HudOverlay {
                             .filter(CoordinatesModule.class::isInstance)
                             .map(CoordinatesModule.class::cast)
                             .filter(Module::isEnabled)
-                            .map(CoordinatesModule::hudText)
-                            .filter(text -> !text.isBlank())
-                            .ifPresent(text -> graphics.text(client.font, text, 5, 5, 0xFFFFFFFF, true));
+                            .ifPresent(module -> graphics.text(client.font, module.hudText(),
+                                    5, module.yOffset.get().intValue(), 0xFFFFFFFF, true));
 
-                    boolean arrayListEnabled = SixSevenClient.MODULES.find("ArrayList")
-                            .map(Module::isEnabled).orElse(false);
-                    if (!arrayListEnabled) return;
+                    ArrayListModule arrayList = SixSevenClient.MODULES.find("ArrayList")
+                            .filter(ArrayListModule.class::isInstance)
+                            .map(ArrayListModule.class::cast)
+                            .orElse(null);
+                    if (arrayList == null || !arrayList.isEnabled()) return;
 
                     List<Module> enabled = SixSevenClient.MODULES.all().stream()
                             .filter(Module::isEnabled)
                             .sorted(Comparator.comparingInt((Module module) ->
                                     client.font.width(module.name())).reversed())
+                            .limit(arrayList.maxEntries.get().longValue())
                             .toList();
 
                     int y = 5;
