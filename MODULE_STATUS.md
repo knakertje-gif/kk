@@ -1,42 +1,34 @@
 # Module status
 
 Status meanings:
-- **Not started** — listed, no implementation.
-- **In progress** — implementation underway.
-- **Implemented** — code exists; not yet build-verified.
-- **Build verified** — compiled successfully against the pinned target toolchain.
+- **Implemented** — source is present.
+- **Build verified** — compiled successfully in GitHub Actions for the recorded commit.
 - **In-game tested** — behavior checked in a running Minecraft client.
 
-## Implemented (not build-verified)
+## Implemented — pending in-game testing
 
-| Module | Category | Status |
+| Module | Category | Description |
 |---|---|---|
-| Coordinates | HUD | Implemented |
-| ChunkInfo | HUD | Implemented |
-| ArrayList | HUD | Implemented |
-| ArmorHUD | HUD | Implemented |
-| FPS | HUD | Implemented |
-| Notifications | HUD | Implemented |
-| CaveInspect | World | Implemented |
-| SpawnerFinder | World | Implemented |
+| Coordinates | HUD | Player XYZ coordinates with decimal toggle |
+| ChunkInfo | HUD | Chunk and local block coordinates |
+| ArrayList | HUD | Enabled module list |
+| ArmorHUD | HUD | Equipped armor durability percentages |
+| FPS | HUD | Frame rate |
+| Notifications | HUD | Module toggle notifications |
+| BlockInfo | HUD | Targeted block name and coordinates |
+| CaveInspect | World | Nearby underground cave-air positions |
+| SpawnerFinder | World | Nearby spawner locations |
+| StorageFinder | World | Nearby chests, barrels, and shulker boxes |
 
-## Prioritized next
+The project build passed in GitHub Actions at commit `ab68042` before the latest information-module additions. The latest changes require a fresh CI run before they can be marked build-verified.
 
-### Render / information
-PlayerESP, MobESP, BlockESP, StorageESP, Tracers, Chams, Fullbright, CaveFinder, ChunkFinder, Nametags.
+## Next priorities
+- Render: PlayerESP, MobESP, BlockESP, Tracers, Fullbright, CaveFinder, ChunkFinder, Nametags.
+- Player: FastUse, ElytraSwap, InventoryTotem.
+- World: RegionMap, DebugHoleESP, SusChunkFinder.
+- HUD: InventoryHUD.
+- Core: keybind editor, named config profiles, friends list.
 
-### Player utilities
-FastUse, ElytraSwap, InventoryTotem, AutoTpa.
-
-### World tools
-RegionMap, SpawnerProtect, SpawnerNametags, DebugHoleESP, SusChunkFinder.
-
-### Essential HUD
-InventoryHUD, Notifications.
-
-### Core client
-Typed settings editor, config profiles, friends list, module keybind rebinding.
-
-## Not in scope
-- Additional movement modules and novelty/low-value modules.
-- Automated attack or weapon-use features.
+## Excluded
+- Additional movement and novelty modules.
+- Automated attack / weapon-use modules.
