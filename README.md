@@ -3,7 +3,7 @@
 An independent Fabric client project targeting Minecraft 26.4.
 
 ## Current state
-The project currently registers 20 useful modules across HUD, render, player and world-information categories, alongside the modular client framework, ClickGUI, typed settings and JSON configuration. The complete current 20-module source passed GitHub Actions run #167 on Java 25 / Gradle 9.8.0. The workflow publishes the compiled Fabric JAR and sources JAR as an artifact. In-game testing is still pending.
+The project currently registers 20 useful modules across HUD, render, player and world-information categories, alongside the modular client framework, ClickGUI, typed settings and JSON configuration. The complete current 20-module source passed GitHub Actions run #167 on Java 25 / Gradle 9.8.0. The workflow publishes the runnable Fabric JAR and sources JAR as separate artifacts. In-game testing is still pending.
 
 ## Implemented features
 - ClickGUI with separate module selection and enable/disable controls.
@@ -35,7 +35,7 @@ gradle wrapper --gradle-version 9.8.0
 ./gradlew build
 ```
 
-The repository includes the Gradle wrapper distribution properties; generate the platform wrapper scripts and wrapper JAR locally if needed. Successful GitHub Actions builds publish the Fabric JARs as the `sixseven-fabric-client` workflow artifact (retained for 14 days).
+The repository includes the Gradle wrapper distribution properties; generate the platform wrapper scripts and wrapper JAR locally if needed. Successful GitHub Actions builds publish the runnable mod as `sixseven-fabric-client` and the separate source archive as `sixseven-fabric-client-sources` (both retained for 14 days). Only install the runnable `sixseven-rebuilt-0.1.0.jar`; do not install the `-sources.jar`.
 
 ## Install
 1. Install Fabric Loader for Minecraft 26.4.
