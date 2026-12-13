@@ -21,3 +21,9 @@
 - Prioritize useful render, information, player, world and HUD tools.
 - Do not add more movement or novelty modules.
 - Keep module status honest: source implementation is not the same as build or in-game verification.
+
+
+### Inventory HUD
+- Added InventoryHUD with configurable hotbar slot count and vertical offset.
+- Displays non-empty hotbar slots with item names and stack counts.
+- Added it to the module registry and HUD renderer.
