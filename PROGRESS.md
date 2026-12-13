@@ -93,4 +93,4 @@
 - Added WorldTime to display the in-game clock and world day.
 - Added HeldItem to display the selected hotbar item, stack count and remaining durability.
 - Registered both modules and connected them to the HUD overlay.
-- GitHub Actions run #141 passed for commit `f993ec2`, confirming the full 20-module source compiles.
+- A later review found the CI shell pipeline could mask Gradle failures. Corrected the workflow to use `pipefail` and changed the Gradle repository mode for Fabric Loom; true build verification is pending.
