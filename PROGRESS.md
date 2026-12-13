@@ -34,3 +34,10 @@
 - ArrayList has a configurable maximum entry count.
 - Added en_us key mapping translations.
 - Build verification is still pending; the GitHub Actions workflow has not reported a run yet.
+
+
+## Additional HUD modules
+- Added ArmorHUD with configurable vertical offset and per-piece durability percentage.
+- Added CustomCrosshair with size, gap, and thickness settings.
+- Extended the ClickGUI settings editor to change boolean and numeric settings.
+- No compile or in-game verification claim yet.
