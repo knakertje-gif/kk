@@ -9,6 +9,7 @@ import dev.sixseven.client.module.impl.CaveInspectModule;
 import dev.sixseven.client.module.impl.FPSModule;
 import dev.sixseven.client.module.impl.FullbrightModule;
 import dev.sixseven.client.module.impl.InventoryHUDModule;
+import dev.sixseven.client.module.impl.LightLevelModule;
 import dev.sixseven.client.module.impl.NotificationsModule;
 import dev.sixseven.client.module.impl.PlayerRadarModule;
 import dev.sixseven.client.module.impl.SpawnerFinderModule;
@@ -39,6 +40,7 @@ public final class ModuleManager {
         register(new PlayerRadarModule());
         register(new FullbrightModule());
         register(new DirectionHUDModule());
+        register(new LightLevelModule());
     }
 
     public void register(Module module) {
