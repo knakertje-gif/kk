@@ -27,7 +27,7 @@ Status meanings:
 The baseline build passed in GitHub Actions at commit `ab68042`. The later additions and GUI changes have not yet been included in a confirmed passing build. No in-game testing has been performed.
 
 ## Next priorities
-- Render: PlayerESP, MobESP, BlockESP, Tracers, Fullbright, CaveFinder, ChunkFinder, Nametags.
+- Render: PlayerESP, MobESP, BlockESP, Tracers, CaveFinder, ChunkFinder, Nametags.
 - Player: FastUse, ElytraSwap, InventoryTotem.
 - World: RegionMap, DebugHoleESP, SusChunkFinder.
 - Core: keybind editor, named config profiles, friends list.
