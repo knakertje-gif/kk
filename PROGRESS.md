@@ -39,3 +39,8 @@
 - Added a gamma-based Fullbright module.
 - Captures the previous gamma on enable and restores it on disable.
 - Gamma override is maintained while the module remains enabled.
+
+
+### Direction HUD
+- Added a cardinal direction readout based on the player's yaw.
+- Added configurable vertical positioning.
