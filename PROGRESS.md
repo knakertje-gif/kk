@@ -1,0 +1,14 @@
+# Development progress
+
+## 2026-12-13 — Bootstrap
+- Confirmed the connected repository is empty and writable.
+- Added initial Fabric client project structure.
+- Added module base class, category enum, manager, tick dispatch, AutoSprint and AutoJump.
+- Added explicit module status tracking.
+- No build or in-game verification has been performed yet.
+
+## Next
+1. Pin and verify the exact Minecraft 26.4 / Fabric Loom / mappings / loader / API toolchain.
+2. Add typed settings and JSON config persistence.
+3. Build the ClickGUI and keybind handling.
+4. Implement modules in coherent batches; test each batch before marking it verified.
