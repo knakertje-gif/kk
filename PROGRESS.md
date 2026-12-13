@@ -59,3 +59,8 @@
 ### AutoTool
 - Added AutoTool to select the strongest available hotbar tool for the block under the crosshair.
 - Saves the original selected slot when enabled and restores it when disabled.
+
+
+### Radar performance
+- PlayerRadar and MobRadar now refresh their cached results every 10 client ticks rather than querying entity lists every rendered frame.
+- Cached results are cleared when the module is disabled.
