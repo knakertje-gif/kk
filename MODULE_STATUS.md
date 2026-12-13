@@ -17,7 +17,7 @@ Status meanings:
 | Notifications | HUD | Module toggle notifications |
 | BlockInfo | HUD | Targeted block name and coordinates |
 | InventoryHUD | HUD | Hotbar item names and counts |
-| PlayerRadar | Render | Nearby player names and distances |
+| PlayerRadar | Render | Nearby player names and distances |\n| Fullbright | Render | Temporarily raises client gamma |
 | CaveInspect | World | Nearby underground cave-air positions |
 | SpawnerFinder | World | Nearby spawner locations |
 | StorageFinder | World | Nearby chests, barrels, and shulker boxes |
