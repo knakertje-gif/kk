@@ -12,3 +12,9 @@
 2. Add typed settings and JSON config persistence.
 3. Build the ClickGUI and keybind handling.
 4. Implement modules in coherent batches; test each batch before marking it verified.
+
+
+## Scope adjustment
+- Movement and novelty/low-value modules are not active priorities.
+- Keep the two existing movement modules in the bootstrap for now; do not expand that category.
+- Prioritize useful combat, render/information, player, world, essential HUD, and core-client systems.
