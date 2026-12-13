@@ -41,3 +41,9 @@
 - Added CustomCrosshair with size, gap, and thickness settings.
 - Extended the ClickGUI settings editor to change boolean and numeric settings.
 - No compile or in-game verification claim yet.
+
+
+## FPS and notifications
+- Added an FPS HUD module.
+- Added a lightweight notification queue and module-toggle notifications.
+- Added HUD rendering for notifications when enabled.
