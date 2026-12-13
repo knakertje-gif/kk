@@ -64,3 +64,9 @@
 ### Radar performance
 - PlayerRadar and MobRadar now refresh their cached results every 10 client ticks rather than querying entity lists every rendered frame.
 - Cached results are cleared when the module is disabled.
+
+
+### Configuration reliability
+- Config saves now write to a temporary file and replace the active JSON file atomically where supported.
+- Malformed JSON is reported as an IOException instead of escaping as an unchecked parse failure.
+- Invalid enabled values are ignored rather than crashing config loading.
