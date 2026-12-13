@@ -29,7 +29,7 @@ RegionMap, SpawnerProtect, SpawnerNametags, DebugHoleESP, SusChunkFinder.
 ArmorHUD, InventoryHUD, Notifications, CustomCrosshair.
 
 ### Core client
-ClickGUI, keybind rebinding, typed settings editor, config profiles, friends list.
+Typed settings editor, config profiles, friends list, module keybind rebinding.
 
 ## Not in scope
 - Additional movement modules and novelty/low-value modules.
