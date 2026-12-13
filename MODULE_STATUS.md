@@ -16,6 +16,7 @@ Status meanings:
 | ArmorHUD | HUD | Implemented |
 | FPS | HUD | Implemented |
 | Notifications | HUD | Implemented |
+| CaveInspect | World | Implemented |
 
 ## Prioritized next
 
