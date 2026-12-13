@@ -12,6 +12,7 @@ Status meanings:
 | Module | Category | Status |
 |---|---|---|
 | Coordinates | HUD | Implemented |
+| ChunkInfo | HUD | Implemented |
 | ArrayList | HUD | Implemented |
 | ArmorHUD | HUD | Implemented |
 | FPS | HUD | Implemented |
