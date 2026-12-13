@@ -105,9 +105,10 @@ public final class HudOverlay {
                         for (int i = notifications.size() - 1; i >= 0; i--) {
                             String message = notifications.get(i).message();
                             y -= client.font.lineHeight + 4;
-                            graphics.fill(4, y - 2, 8 + client.font.width(message), y + client.font.lineHeight + 2,
-                                    0xB0101420);
-                            graphics.text(client.font, message, 8, y, 0xFFFFFFFF, true);
+                            int x = graphics.guiWidth() - client.font.width(message) - 8;
+                            graphics.fill(x - 4, y - 2, graphics.guiWidth() - 4,
+                                    y + client.font.lineHeight + 2, 0xB0101420);
+                            graphics.text(client.font, message, x, y, 0xFFFFFFFF, true);
                         }
                     }
                 }
