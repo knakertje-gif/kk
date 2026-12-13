@@ -11,6 +11,8 @@ import dev.sixseven.client.module.impl.FPSModule;
 import dev.sixseven.client.module.impl.FullbrightModule;
 import dev.sixseven.client.module.impl.InventoryHUDModule;
 import dev.sixseven.client.module.impl.LightLevelModule;
+import dev.sixseven.client.module.impl.WorldTimeModule;
+import dev.sixseven.client.module.impl.HeldItemModule;
 import dev.sixseven.client.module.impl.NotificationsModule;
 import dev.sixseven.client.module.impl.PotionHUDModule;
 import dev.sixseven.client.module.impl.PlayerRadarModule;
@@ -47,6 +49,8 @@ public final class ModuleManager {
         register(new MobRadarModule());
         register(new AutoToolModule());
         register(new LightLevelModule());
+        register(new WorldTimeModule());
+        register(new HeldItemModule());
     }
 
     public void register(Module module) {
