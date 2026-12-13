@@ -94,3 +94,11 @@
 - Added HeldItem to display the selected hotbar item, stack count and remaining durability.
 - Registered both modules and connected them to the HUD overlay.
 - A later review found the CI shell pipeline could mask Gradle failures. Corrected the workflow to use `pipefail` and changed the Gradle repository mode for Fabric Loom; true build verification is pending.
+
+
+### Corrected build verification
+- Corrected the Gradle workflow so `pipefail` preserves the Gradle process exit code.
+- Updated Fabric Loom setup for the non-obfuscated Minecraft 26.4 toolchain and fixed the reported 26.4 API mismatches.
+- GitHub Actions run #167 passed at commit `ccae30b` using Java 25 / Gradle 9.8.0.
+- The workflow successfully uploaded the production JAR and sources JAR.
+- In-game testing remains outstanding.
