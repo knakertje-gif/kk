@@ -18,7 +18,7 @@ public final class WorldTimeModule extends Module {
 
     public String hudText(Minecraft client) {
         if (client.level == null) return "";
-        long ticks = Math.floorMod(client.level.getDayTime(), 24000L);
+        long ticks = Math.floorMod(client.level.getLevelData().getDayTime(), 24000L);
         int hours = (int) ((ticks / 1000L + 6L) % 24L);
         int minutes = (int) ((ticks % 1000L) * 60L / 1000L);
         String time = String.format("World %02d:%02d", hours, minutes);
