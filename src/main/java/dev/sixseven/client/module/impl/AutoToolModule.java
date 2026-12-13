@@ -35,13 +35,13 @@ public final class AutoToolModule extends Module {
             }
         }
 
-        client.player.getInventory().selected = bestSlot;
+        client.player.getInventory().setSelectedSlot(bestSlot);
     }
 
     @Override
     protected void onDisable(Minecraft client) {
         if (client.player != null && originalSlot >= 0 && originalSlot < 9) {
-            client.player.getInventory().selected = originalSlot;
+            client.player.getInventory().setSelectedSlot(originalSlot);
         }
         originalSlot = -1;
     }
