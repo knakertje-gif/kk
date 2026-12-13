@@ -1,5 +1,7 @@
 package dev.sixseven.client.module;
 
+import dev.sixseven.client.module.impl.ArrayListModule;
+import dev.sixseven.client.module.impl.CoordinatesModule;
 import net.minecraft.client.Minecraft;
 
 import java.util.ArrayList;
@@ -11,7 +13,8 @@ public final class ModuleManager {
     private final List<Module> modules = new ArrayList<>();
 
     public void registerDefaults() {
-        // Feature modules are registered here as they are implemented and tested.
+        register(new CoordinatesModule());
+        register(new ArrayListModule());
     }
 
     public void register(Module module) {
