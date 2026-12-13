@@ -7,7 +7,7 @@ import com.google.gson.JsonObject;
 import dev.sixseven.client.module.Module;
 import dev.sixseven.client.module.ModuleManager;
 import dev.sixseven.client.setting.Setting;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -20,7 +20,7 @@ public final class ConfigManager {
 
     public ConfigManager(ModuleManager modules) {
         this.modules = modules;
-        this.configFile = MinecraftClient.getInstance().runDirectory.toPath()
+        this.configFile = Minecraft.getInstance().gameDirectory.toPath()
                 .resolve("config").resolve("sixseven").resolve("modules.json");
     }
 
@@ -57,7 +57,7 @@ public final class ConfigManager {
                 for (Setting<?> setting : module.settings()) setting.fromJson(settings.get(setting.name()));
             }
             if (entry.has("enabled")) {
-                module.setEnabled(entry.get("enabled").getAsBoolean(), MinecraftClient.getInstance());
+                module.setEnabled(entry.get("enabled").getAsBoolean(), Minecraft.getInstance());
             }
         }
     }
