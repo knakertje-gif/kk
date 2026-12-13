@@ -13,6 +13,8 @@ Status meanings:
 |---|---|---|
 | Coordinates | HUD | Implemented |
 | ArrayList | HUD | Implemented |
+| ArmorHUD | HUD | Implemented |
+| CustomCrosshair | HUD | Implemented |
 
 ## Prioritized next
 
@@ -20,13 +22,13 @@ Status meanings:
 PlayerESP, MobESP, BlockESP, StorageESP, Tracers, Chams, Fullbright, CaveFinder, ChunkFinder, Nametags.
 
 ### Player utilities
-AutoTool, FastUse, ElytraSwap, InventoryTotem, AutoTpa.
+FastUse, ElytraSwap, InventoryTotem, AutoTpa.
 
 ### World tools
 RegionMap, SpawnerProtect, SpawnerNametags, DebugHoleESP, SusChunkFinder.
 
 ### Essential HUD
-ArmorHUD, InventoryHUD, Notifications, CustomCrosshair.
+InventoryHUD, Notifications.
 
 ### Core client
 Typed settings editor, config profiles, friends list, module keybind rebinding.
