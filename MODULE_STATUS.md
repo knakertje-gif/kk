@@ -21,13 +21,13 @@ Status meanings:
 | InventoryHUD | HUD | Hotbar item names and counts |
 | PlayerRadar | Render | Nearby player names and distances |
 | MobRadar | Render | Nearby mob names and distances |
+| Fullbright | Render | Temporarily raises client gamma |
 | AutoTool | Player | Selects the best hotbar tool for the targeted block |
-| MobRadar | Render | Nearby mob names and distances |\n| Fullbright | Render | Temporarily raises client gamma |
 | CaveInspect | World | Nearby underground cave-air positions |
 | SpawnerFinder | World | Nearby spawner locations |
 | StorageFinder | World | Nearby chests, barrels, and shulker boxes |
 
-The baseline build passed in GitHub Actions at commit `ab68042`. The later additions and GUI changes have not yet been included in a confirmed passing build. No in-game testing has been performed.
+The baseline build passed in GitHub Actions at commit `ab68042`. Later additions and GUI changes have not yet been included in a confirmed passing build. No in-game testing has been performed.
 
 ## Next priorities
 - Render: PlayerESP, MobESP, BlockESP, Tracers, CaveFinder, ChunkFinder, Nametags.
