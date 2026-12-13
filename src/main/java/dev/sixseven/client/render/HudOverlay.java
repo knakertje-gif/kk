@@ -93,15 +93,15 @@ public final class HudOverlay {
                             .ifPresent(module -> {
                                 int slots = module.maxSlots.get().intValue();
                                 int y = graphics.guiHeight() - module.yOffset.get().intValue();
+                                int x = Math.max(5, (graphics.guiWidth() - 360) / 2);
                                 for (int i = 0; i < slots; i++) {
                                     ItemStack stack = client.player.getInventory().getItem(i);
                                     if (stack.isEmpty()) continue;
                                     String label = stack.getHoverName().getString()
                                             + (stack.getCount() > 1 ? " x" + stack.getCount() : "");
-                                    int x = 5;
                                     graphics.text(client.font, label, x, y,
                                             0xFFE7EAF2, true);
-                                    y -= client.font.lineHeight + 2;
+                                    x += client.font.width(label) + 12;
                                 }
                             });
 
@@ -124,12 +124,14 @@ public final class HudOverlay {
                                 }
                             });
 
+                    int[] worldInfoY = {graphics.guiHeight() - 12};
+
                     SixSevenClient.MODULES.find("CaveInspect")
                             .filter(CaveInspectModule.class::isInstance)
                             .map(CaveInspectModule.class::cast)
                             .filter(Module::isEnabled)
                             .ifPresent(module -> {
-                                int y = graphics.guiHeight() - 12;
+                                int y = worldInfoY[0];
                                 for (var pos : module.results()) {
                                     double distance = Math.sqrt(pos.distSqr(client.player.blockPosition()));
                                     String line = String.format("Cave %.0f m  %d %d %d",
@@ -137,6 +139,7 @@ public final class HudOverlay {
                                     y -= client.font.lineHeight + 2;
                                     graphics.text(client.font, line, 5, y, 0xFF8FE3B0, true);
                                 }
+                                worldInfoY[0] = y;
                             });
 
                     SixSevenClient.MODULES.find("StorageFinder")
@@ -144,7 +147,7 @@ public final class HudOverlay {
                             .map(StorageFinderModule.class::cast)
                             .filter(Module::isEnabled)
                             .ifPresent(module -> {
-                                int y = graphics.guiHeight() - 12;
+                                int y = worldInfoY[0];
                                 for (var pos : module.results()) {
                                     double distance = Math.sqrt(pos.distSqr(client.player.blockPosition()));
                                     String line = String.format("Storage %.0f m  %d %d %d",
@@ -152,6 +155,7 @@ public final class HudOverlay {
                                     y -= client.font.lineHeight + 2;
                                     graphics.text(client.font, line, 5, y, 0xFF91C9FF, true);
                                 }
+                                worldInfoY[0] = y;
                             });
 
                     SixSevenClient.MODULES.find("SpawnerFinder")
@@ -159,7 +163,7 @@ public final class HudOverlay {
                             .map(SpawnerFinderModule.class::cast)
                             .filter(Module::isEnabled)
                             .ifPresent(module -> {
-                                int y = graphics.guiHeight() - 12;
+                                int y = worldInfoY[0];
                                 for (var pos : module.results()) {
                                     double distance = Math.sqrt(pos.distSqr(client.player.blockPosition()));
                                     String line = String.format("Spawner %.0f m  %d %d %d",
@@ -167,6 +171,7 @@ public final class HudOverlay {
                                     y -= client.font.lineHeight + 2;
                                     graphics.text(client.font, line, 5, y, 0xFFFFC46B, true);
                                 }
+                                worldInfoY[0] = y;
                             });
 
                     ArrayListModule arrayList = SixSevenClient.MODULES.find("ArrayList")
