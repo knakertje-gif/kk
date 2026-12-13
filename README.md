@@ -3,7 +3,7 @@
 An independent Fabric client project targeting Minecraft 26.4.
 
 ## Current state
-The project currently registers 16 useful modules across HUD, render and world-information categories, alongside the modular client framework, ClickGUI, typed settings and JSON configuration. The initial CI build passed, but the latest additions still need a fresh build and in-game testing.
+The project currently registers 17 useful modules across HUD, render and world-information categories, alongside the modular client framework, ClickGUI, typed settings and JSON configuration. The initial CI build passed, but the latest additions still need a fresh build and in-game testing.
 
 ## Implemented features
 - ClickGUI with separate module selection and enable/disable controls.
@@ -11,6 +11,7 @@ The project currently registers 16 useful modules across HUD, render and world-i
 - Automatic config load/save plus manual Load and Save buttons.
 - HUD: Coordinates, ChunkInfo, DirectionHUD, LightLevel, ArrayList, ArmorHUD, FPS, Notifications, BlockInfo, InventoryHUD.
 - Render information: PlayerRadar, MobRadar and Fullbright.
+- Player utility: AutoTool.
 - World tools: CaveInspect, SpawnerFinder, StorageFinder.
 
 See [MODULE_STATUS.md](MODULE_STATUS.md) for per-module verification status and [PROGRESS.md](PROGRESS.md) for the development log.
