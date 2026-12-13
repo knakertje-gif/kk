@@ -61,7 +61,7 @@ public final class HudOverlay {
                             .ifPresent(module -> {
                                 String text = module.hudText();
                                 if (!text.isEmpty()) graphics.text(client.font, text,
-                                        5, graphics.guiHeight() - client.font.lineHeight - 5,
+                                        5, graphics.guiHeight() - 52,
                                         0xFFFFFFFF, true);
                             });
 
