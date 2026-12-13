@@ -6,6 +6,7 @@ import dev.sixseven.client.module.impl.CoordinatesModule;
 import dev.sixseven.client.module.impl.ChunkInfoModule;
 import dev.sixseven.client.module.impl.CaveInspectModule;
 import dev.sixseven.client.module.impl.FPSModule;
+import dev.sixseven.client.module.impl.InventoryHUDModule;
 import dev.sixseven.client.module.impl.NotificationsModule;
 import dev.sixseven.client.module.impl.SpawnerFinderModule;
 import dev.sixseven.client.module.impl.StorageFinderModule;
@@ -31,6 +32,7 @@ public final class ModuleManager {
         register(new ChunkInfoModule());
         register(new StorageFinderModule());
         register(new BlockInfoModule());
+        register(new InventoryHUDModule());
     }
 
     public void register(Module module) {
