@@ -3,6 +3,8 @@ package dev.sixseven.client.module;
 import dev.sixseven.client.module.impl.ArrayListModule;
 import dev.sixseven.client.module.impl.ArmorHUDModule;
 import dev.sixseven.client.module.impl.CoordinatesModule;
+import dev.sixseven.client.module.impl.FPSModule;
+import dev.sixseven.client.module.impl.NotificationsModule;
 import net.minecraft.client.Minecraft;
 
 import java.util.ArrayList;
@@ -17,6 +19,8 @@ public final class ModuleManager {
         register(new CoordinatesModule());
         register(new ArrayListModule());
         register(new ArmorHUDModule());
+        register(new FPSModule());
+        register(new NotificationsModule());
     }
 
     public void register(Module module) {
