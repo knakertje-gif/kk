@@ -24,6 +24,7 @@ import dev.sixseven.client.notification.NotificationManager;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.resources.Identifier;
 
 import java.util.Comparator;
@@ -35,7 +36,7 @@ public final class HudOverlay {
     public static void register() {
         HudElementRegistry.addLast(
                 Identifier.fromNamespaceAndPath(SixSevenClient.MOD_ID, "client_hud"),
-                (graphics, deltaTracker) -> {
+                graphics -> {
                     Minecraft client = Minecraft.getInstance();
                     if (client.player == null || client.gui.hud.isHidden()) return;
 
@@ -174,7 +175,11 @@ public final class HudOverlay {
                             .ifPresent(module -> {
                                 int y = module.yOffset.get().intValue();
                                 int index = 0;
-                                for (ItemStack stack : client.player.getArmorSlots()) {
+                                for (ItemStack stack : List.of(
+                                        client.player.getItemBySlot(EquipmentSlot.HEAD),
+                                        client.player.getItemBySlot(EquipmentSlot.CHEST),
+                                        client.player.getItemBySlot(EquipmentSlot.LEGS),
+                                        client.player.getItemBySlot(EquipmentSlot.FEET))) {
                                     if (!stack.isEmpty()) {
                                         int max = stack.getMaxDamage();
                                         int remaining = max <= 0 ? 100 :
