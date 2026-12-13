@@ -70,3 +70,9 @@
 - Config saves now write to a temporary file and replace the active JSON file atomically where supported.
 - Malformed JSON is reported as an IOException instead of escaping as an unchecked parse failure.
 - Invalid enabled values are ignored rather than crashing config loading.
+
+
+### Build verification
+- GitHub Actions run #122 passed at commit `5e36417`.
+- The passing build includes the current source for all 17 registered modules, the ClickGUI and configuration updates.
+- No in-game testing has been performed; runtime behavior still needs a client-side test.
