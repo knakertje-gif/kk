@@ -3,6 +3,7 @@ package dev.sixseven.client.module;
 import dev.sixseven.client.module.impl.ArrayListModule;
 import dev.sixseven.client.module.impl.ArmorHUDModule;
 import dev.sixseven.client.module.impl.CoordinatesModule;
+import dev.sixseven.client.module.impl.CaveInspectModule;
 import dev.sixseven.client.module.impl.FPSModule;
 import dev.sixseven.client.module.impl.NotificationsModule;
 import net.minecraft.client.Minecraft;
@@ -21,6 +22,7 @@ public final class ModuleManager {
         register(new ArmorHUDModule());
         register(new FPSModule());
         register(new NotificationsModule());
+        register(new CaveInspectModule());
     }
 
     public void register(Module module) {
