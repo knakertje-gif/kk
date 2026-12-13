@@ -21,6 +21,7 @@ Status meanings:
 | InventoryHUD | HUD | Hotbar item names and counts |
 | PlayerRadar | Render | Nearby player names and distances |
 | MobRadar | Render | Nearby mob names and distances |
+| AutoTool | Player | Selects the best hotbar tool for the targeted block |
 | MobRadar | Render | Nearby mob names and distances |\n| Fullbright | Render | Temporarily raises client gamma |
 | CaveInspect | World | Nearby underground cave-air positions |
 | SpawnerFinder | World | Nearby spawner locations |
