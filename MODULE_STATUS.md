@@ -7,25 +7,34 @@ Status meanings:
 - **Build verified** — compiled successfully against the pinned target toolchain.
 - **In-game tested** — behavior checked in a running Minecraft client.
 
-## Implemented (not build-verified)
+## Existing implementations (not build-verified)
 
 | Module | Category | Status |
 |---|---|---|
 | AutoSprint | Movement | Implemented |
 | AutoJump | Movement | Implemented |
 
-## Planned
+The existing movement modules are retained in the bootstrap, but movement is no longer an active development priority. No additional movement modules are planned unless requested.
 
-Combat: KillAura, AimAssist, AutoCrystal, AutoTotem, Triggerbot, Velocity, Reach, Hitbox, MaceSwap, ShieldBreaker.
+## Planned feature priorities
 
-Movement: Freecam, Flight, Speed, Step, Sprint, AutoWalk, Scaffold, Zoom, FreeLook.
+### Combat
+KillAura, AimAssist, AutoCrystal, AutoTotem, Triggerbot, Velocity, Reach, Hitbox, MaceSwap, ShieldBreaker.
 
-Render: PlayerESP, MobESP, BlockESP, StorageESP, Tracers, Chams, Fullbright, CaveFinder, ChunkFinder, Nametags.
+### Render / information
+PlayerESP, MobESP, BlockESP, StorageESP, Tracers, Chams, Fullbright, CaveFinder, ChunkFinder, Nametags.
 
-Player: AutoTool, FastUse, ElytraSwap, InventoryTotem, AutoClicker, AutoTpa.
+### Player utilities
+AutoTool, FastUse, ElytraSwap, InventoryTotem, AutoTpa.
 
-World: RegionMap, SpawnerProtect, SpawnerNametags, DebugHoleESP, SusChunkFinder.
+### World tools
+RegionMap, SpawnerProtect, SpawnerNametags, DebugHoleESP, SusChunkFinder.
 
-HUD: CustomCrosshair, Coordinates, ArrayList, ArmorHUD, InventoryHUD, Notifications.
+### Essential HUD
+Coordinates, ArrayList, ArmorHUD, InventoryHUD, Notifications.
 
-Misc: Friends, StaffList, ChatMacro, Configs, NameProtect, CustomGlint, SpotifyHUD.
+### Core client
+ClickGUI, keybinds, typed settings, config save/load, friends list, profiles.
+
+## Explicitly out of scope for now
+Additional movement modules and low-value novelty modules. The feature list should stay focused; only add a module when it has a clear use case.
