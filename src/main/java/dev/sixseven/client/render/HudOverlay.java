@@ -5,6 +5,9 @@ import dev.sixseven.client.module.Module;
 import dev.sixseven.client.module.impl.ArrayListModule;
 import dev.sixseven.client.module.impl.ArmorHUDModule;
 import dev.sixseven.client.module.impl.CoordinatesModule;
+import dev.sixseven.client.module.impl.FPSModule;
+import dev.sixseven.client.module.impl.NotificationsModule;
+import dev.sixseven.client.notification.NotificationManager;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
@@ -30,6 +33,13 @@ public final class HudOverlay {
                             .ifPresent(module -> graphics.text(client.font, module.hudText(),
                                     5, module.yOffset.get().intValue(), 0xFFFFFFFF, true));
 
+                    SixSevenClient.MODULES.find("FPS")
+                            .filter(FPSModule.class::isInstance)
+                            .map(FPSModule.class::cast)
+                            .filter(Module::isEnabled)
+                            .ifPresent(module -> graphics.text(client.font, client.getFps() + " FPS",
+                                    5, module.yOffset.get().intValue(), 0xFFFFFFFF, true));
+
                     SixSevenClient.MODULES.find("ArmorHUD")
                             .filter(ArmorHUDModule.class::isInstance)
                             .map(ArmorHUDModule.class::cast)
@@ -53,21 +63,36 @@ public final class HudOverlay {
                             .filter(ArrayListModule.class::isInstance)
                             .map(ArrayListModule.class::cast)
                             .orElse(null);
-                    if (arrayList == null || !arrayList.isEnabled()) return;
+                    if (arrayList != null && arrayList.isEnabled()) {
+                        List<Module> enabled = SixSevenClient.MODULES.all().stream()
+                                .filter(Module::isEnabled)
+                                .sorted(Comparator.comparingInt((Module module) ->
+                                        client.font.width(module.name())).reversed())
+                                .limit(arrayList.maxEntries.get().longValue())
+                                .toList();
 
-                    List<Module> enabled = SixSevenClient.MODULES.all().stream()
-                            .filter(Module::isEnabled)
-                            .sorted(Comparator.comparingInt((Module module) ->
-                                    client.font.width(module.name())).reversed())
-                            .limit(arrayList.maxEntries.get().longValue())
-                            .toList();
+                        int y = 5;
+                        for (Module module : enabled) {
+                            String label = module.name();
+                            int x = graphics.guiWidth() - client.font.width(label) - 5;
+                            graphics.text(client.font, label, x, y, 0xFFB99BFF, true);
+                            y += client.font.lineHeight + 2;
+                        }
+                    }
 
-                    int y = 5;
-                    for (Module module : enabled) {
-                        String label = module.name();
-                        int x = graphics.guiWidth() - client.font.width(label) - 5;
-                        graphics.text(client.font, label, x, y, 0xFFB99BFF, true);
-                        y += client.font.lineHeight + 2;
+                    boolean notificationsEnabled = SixSevenClient.MODULES.find("Notifications")
+                            .filter(NotificationsModule.class::isInstance)
+                            .map(Module::isEnabled).orElse(false);
+                    if (notificationsEnabled) {
+                        int y = graphics.guiHeight() - 12;
+                        List<NotificationManager.Entry> notifications = NotificationManager.active();
+                        for (int i = notifications.size() - 1; i >= 0; i--) {
+                            String message = notifications.get(i).message();
+                            y -= client.font.lineHeight + 4;
+                            graphics.fill(4, y - 2, 8 + client.font.width(message), y + client.font.lineHeight + 2,
+                                    0xB0101420);
+                            graphics.text(client.font, message, 8, y, 0xFFFFFFFF, true);
+                        }
                     }
                 }
         );
