@@ -14,7 +14,6 @@ Status meanings:
 | Coordinates | HUD | Implemented |
 | ArrayList | HUD | Implemented |
 | ArmorHUD | HUD | Implemented |
-| CustomCrosshair | HUD | Implemented |
 
 ## Prioritized next
 
