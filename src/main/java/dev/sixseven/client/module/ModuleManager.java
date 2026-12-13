@@ -8,6 +8,7 @@ import dev.sixseven.client.module.impl.CaveInspectModule;
 import dev.sixseven.client.module.impl.FPSModule;
 import dev.sixseven.client.module.impl.InventoryHUDModule;
 import dev.sixseven.client.module.impl.NotificationsModule;
+import dev.sixseven.client.module.impl.PlayerRadarModule;
 import dev.sixseven.client.module.impl.SpawnerFinderModule;
 import dev.sixseven.client.module.impl.StorageFinderModule;
 import dev.sixseven.client.module.impl.BlockInfoModule;
@@ -33,6 +34,7 @@ public final class ModuleManager {
         register(new StorageFinderModule());
         register(new BlockInfoModule());
         register(new InventoryHUDModule());
+        register(new PlayerRadarModule());
     }
 
     public void register(Module module) {
