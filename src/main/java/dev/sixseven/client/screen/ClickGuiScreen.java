@@ -69,7 +69,16 @@ public final class ClickGuiScreen extends Screen {
             }
         }
 
-        addRenderableWidget(Button.builder(Component.literal("Save config"), button -> {
+        addRenderableWidget(Button.builder(Component.literal("Load"), button -> {
+            try {
+                SixSevenClient.CONFIG.load();
+                rebuildWidgets();
+            } catch (java.io.IOException exception) {
+                SixSevenClient.LOGGER.error("Could not load config", exception);
+            }
+        }).bounds(left + PANEL_WIDTH - 258, top + PANEL_HEIGHT - 30, 78, 20).build());
+
+        addRenderableWidget(Button.builder(Component.literal("Save"), button -> {
             try {
                 SixSevenClient.CONFIG.save();
             } catch (java.io.IOException exception) {
