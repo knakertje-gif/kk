@@ -97,6 +97,15 @@ public final class ClickGuiScreen extends Screen {
     }
 
     @Override
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        int left = (width - PANEL_WIDTH) / 2;
+        int top = (height - PANEL_HEIGHT) / 2;
+        graphics.fill(left, top, left + PANEL_WIDTH, top + PANEL_HEIGHT, 0xD9101420);
+        graphics.fill(left, top, left + PANEL_WIDTH, top + 3, 0xFF8A5CFF);
+    }
+
+    @Override
     public void extractRenderState(GuiGraphicsExtractor graphics) {
         int left = (width - PANEL_WIDTH) / 2;
         int top = (height - PANEL_HEIGHT) / 2;
