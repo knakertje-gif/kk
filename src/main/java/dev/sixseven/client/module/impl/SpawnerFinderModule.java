@@ -50,7 +50,7 @@ public final class SpawnerFinderModule extends Module {
             }
         }
 
-        found.sort(Comparator.comparingLong(center::distSqr));
+        found.sort(Comparator.comparingDouble(center::distSqr));
         int limit = maxResults.get().intValue();
         results = List.copyOf(found.subList(0, Math.min(limit, found.size())));
     }
