@@ -6,6 +6,7 @@ import dev.sixseven.client.setting.NumberSetting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.ShulkerBoxBlock;
 
 import java.util.ArrayList;
@@ -46,15 +47,8 @@ public final class StorageFinderModule extends Module {
                     if (!client.level.hasChunkAt(cursor)) continue;
                     var block = client.level.getBlockState(cursor).getBlock();
                     if (block == Blocks.CHEST || block == Blocks.TRAPPED_CHEST
-                            || block == Blocks.BARREL || block == Blocks.SHULKER_BOX
-                            || block == Blocks.WHITE_SHULKER_BOX || block == Blocks.ORANGE_SHULKER_BOX
-                            || block == Blocks.MAGENTA_SHULKER_BOX || block == Blocks.LIGHT_BLUE_SHULKER_BOX
-                            || block == Blocks.YELLOW_SHULKER_BOX || block == Blocks.LIME_SHULKER_BOX
-                            || block == Blocks.PINK_SHULKER_BOX || block == Blocks.GRAY_SHULKER_BOX
-                            || block == Blocks.LIGHT_GRAY_SHULKER_BOX || block == Blocks.CYAN_SHULKER_BOX
-                            || block == Blocks.PURPLE_SHULKER_BOX || block == Blocks.BLUE_SHULKER_BOX
-                            || block == Blocks.BROWN_SHULKER_BOX || block == Blocks.GREEN_SHULKER_BOX
-                            || block == Blocks.RED_SHULKER_BOX || block == Blocks.BLACK_SHULKER_BOX) {
+                            || block == Blocks.BARREL
+                            || client.level.getBlockState(cursor).is(BlockTags.SHULKER_BOXES)) {
                         found.add(cursor.immutable());
                     }
                 }
