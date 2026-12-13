@@ -16,7 +16,7 @@ public final class ClickGuiScreen extends Screen {
     private Category selectedCategory = Category.HUD;
     private Module selectedModule;
     private static final int PANEL_WIDTH = 520;
-    private static final int PANEL_HEIGHT = 300;
+    private static final int PANEL_HEIGHT = 430;
 
     public ClickGuiScreen() {
         super(Component.literal("SixSeven"));
