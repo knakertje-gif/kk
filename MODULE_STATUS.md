@@ -15,7 +15,7 @@ Status meanings:
 | ArmorHUD | HUD | Equipped armor durability percentages |
 | FPS | HUD | Frame rate |
 | Notifications | HUD | Module toggle notifications |
-| BlockInfo | HUD | Targeted block name and coordinates |
+| BlockInfo | HUD | Targeted block name and coordinates |\n| InventoryHUD | HUD | Hotbar item names and counts |
 | CaveInspect | World | Nearby underground cave-air positions |
 | SpawnerFinder | World | Nearby spawner locations |
 | StorageFinder | World | Nearby chests, barrels, and shulker boxes |
