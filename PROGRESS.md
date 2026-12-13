@@ -54,3 +54,9 @@
 - Displays the nearest found positions and approximate distances in the HUD.
 - Scan radius and result count are configurable in ClickGUI.
 - Scan is bounded to a configurable 4–16 block radius and runs once per second while enabled.
+
+
+## Spawner finding
+- Added SpawnerFinder for nearby mob spawners in already-loaded chunks.
+- Results are sorted by distance and displayed with coordinates.
+- Scan radius and result count are configurable; scan interval is two seconds.
