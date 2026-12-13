@@ -35,7 +35,7 @@ gradle wrapper --gradle-version 9.8.0
 ./gradlew build
 ```
 
-The repository includes the Gradle wrapper distribution properties; generate the platform wrapper scripts and wrapper JAR locally if needed.
+The repository includes the Gradle wrapper distribution properties; generate the platform wrapper scripts and wrapper JAR locally if needed. Successful GitHub Actions builds publish the Fabric JARs as the `sixseven-fabric-client` workflow artifact (retained for 14 days).
 
 ## Controls
 - **O** — open ClickGUI (rebindable in Minecraft Controls).
