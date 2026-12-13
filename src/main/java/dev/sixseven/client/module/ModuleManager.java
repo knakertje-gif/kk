@@ -6,6 +6,7 @@ import dev.sixseven.client.module.impl.CoordinatesModule;
 import dev.sixseven.client.module.impl.ChunkInfoModule;
 import dev.sixseven.client.module.impl.CaveInspectModule;
 import dev.sixseven.client.module.impl.FPSModule;
+import dev.sixseven.client.module.impl.FullbrightModule;
 import dev.sixseven.client.module.impl.InventoryHUDModule;
 import dev.sixseven.client.module.impl.NotificationsModule;
 import dev.sixseven.client.module.impl.PlayerRadarModule;
@@ -35,6 +36,7 @@ public final class ModuleManager {
         register(new BlockInfoModule());
         register(new InventoryHUDModule());
         register(new PlayerRadarModule());
+        register(new FullbrightModule());
     }
 
     public void register(Module module) {
