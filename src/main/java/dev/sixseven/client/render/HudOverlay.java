@@ -5,6 +5,7 @@ import dev.sixseven.client.module.Module;
 import dev.sixseven.client.module.impl.ArrayListModule;
 import dev.sixseven.client.module.impl.ArmorHUDModule;
 import dev.sixseven.client.module.impl.CoordinatesModule;
+import dev.sixseven.client.module.impl.ChunkInfoModule;
 import dev.sixseven.client.module.impl.CaveInspectModule;
 import dev.sixseven.client.module.impl.FPSModule;
 import dev.sixseven.client.module.impl.NotificationsModule;
@@ -34,6 +35,13 @@ public final class HudOverlay {
                             .filter(Module::isEnabled)
                             .ifPresent(module -> graphics.text(client.font, module.hudText(),
                                     5, module.yOffset.get().intValue(), 0xFFFFFFFF, true));
+
+                    SixSevenClient.MODULES.find("ChunkInfo")
+                            .filter(ChunkInfoModule.class::isInstance)
+                            .map(ChunkInfoModule.class::cast)
+                            .filter(Module::isEnabled)
+                            .ifPresent(module -> graphics.text(client.font, module.hudText(),
+                                    5, module.yOffset.get().intValue(), 0xFFB8C0D4, true));
 
                     SixSevenClient.MODULES.find("FPS")
                             .filter(FPSModule.class::isInstance)
