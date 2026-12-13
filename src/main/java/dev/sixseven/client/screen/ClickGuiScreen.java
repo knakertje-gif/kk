@@ -11,8 +11,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 public final class ClickGuiScreen extends Screen {
-    private Category selectedCategory = Category.COMBAT;
-    private static final int PANEL_WIDTH = 430;
+    private Category selectedCategory = Category.HUD;
+    private static final int PANEL_WIDTH = 520;
     private static final int PANEL_HEIGHT = 280;
 
     public ClickGuiScreen() {
@@ -70,8 +70,6 @@ public final class ClickGuiScreen extends Screen {
         super.extractRenderState(graphics);
         int left = (width - PANEL_WIDTH) / 2;
         int top = (height - PANEL_HEIGHT) / 2;
-        graphics.fill(left, top, left + PANEL_WIDTH, top + PANEL_HEIGHT, 0xEE10141D);
-        graphics.fill(left, top, left + PANEL_WIDTH, top + 3, 0xFF8A5CFF);
         graphics.text(font, "SIXSEVEN REBUILT", left + 14, top + 12, 0xFFFFFFFF, true);
         graphics.text(font, selectedCategory.displayName() + " modules", left + 14, top + 62, 0xFFB8C0D4, false);
         if (SixSevenClient.MODULES.inCategory(selectedCategory).isEmpty()) {
