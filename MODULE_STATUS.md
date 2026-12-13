@@ -5,9 +5,9 @@ Status meanings:
 - **Build verified** — compiled successfully in GitHub Actions for the recorded commit.
 - **In-game tested** — behavior checked in a running Minecraft client.
 
-## Implemented — awaiting fresh build
+## Build verified — in-game testing pending
 
-The original 18 modules below passed GitHub Actions run #134 (Java 25 / Gradle 9.8.0). WorldTime and HeldItem were added after that run and are awaiting a fresh build.
+All 20 modules below passed GitHub Actions run #141 (Java 25 / Gradle 9.8.0).
 
 | Module | Category | Description |
 |---|---|---|
@@ -32,7 +32,7 @@ The original 18 modules below passed GitHub Actions run #134 (Java 25 / Gradle 9
 | SpawnerFinder | World | Nearby spawner locations |
 | StorageFinder | World | Nearby chests, barrels, and shulker boxes |
 
-**Verification:** GitHub Actions run #134 completed successfully at commit `9ecb0f1`, using Java 25 / Gradle 9.8.0, for the original 18-module source. The two newest HUD modules require a fresh CI build. No in-game testing has been performed.
+**Verification:** GitHub Actions run #141 completed successfully for commit `f993ec2`, using Java 25 / Gradle 9.8.0. No in-game testing has been performed.
 
 ## Next priorities
 - Render: PlayerESP, MobESP, BlockESP, Tracers, CaveFinder, ChunkFinder, Nametags.
