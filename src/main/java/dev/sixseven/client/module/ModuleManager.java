@@ -3,6 +3,7 @@ package dev.sixseven.client.module;
 import dev.sixseven.client.module.impl.ArrayListModule;
 import dev.sixseven.client.module.impl.ArmorHUDModule;
 import dev.sixseven.client.module.impl.CoordinatesModule;
+import dev.sixseven.client.module.impl.ChunkInfoModule;
 import dev.sixseven.client.module.impl.CaveInspectModule;
 import dev.sixseven.client.module.impl.FPSModule;
 import dev.sixseven.client.module.impl.NotificationsModule;
@@ -25,6 +26,7 @@ public final class ModuleManager {
         register(new NotificationsModule());
         register(new CaveInspectModule());
         register(new SpawnerFinderModule());
+        register(new ChunkInfoModule());
     }
 
     public void register(Module module) {
