@@ -12,6 +12,7 @@ Status meanings:
 | Coordinates | HUD | Player XYZ coordinates with decimal toggle |
 | ChunkInfo | HUD | Chunk and local block coordinates |
 | DirectionHUD | HUD | Cardinal direction |
+| LightLevel | HUD | Block and sky light levels |
 | ArrayList | HUD | Enabled module list |
 | ArmorHUD | HUD | Equipped armor durability percentages |
 | FPS | HUD | Frame rate |
