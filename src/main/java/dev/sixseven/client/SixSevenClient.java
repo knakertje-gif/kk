@@ -3,6 +3,7 @@ package dev.sixseven.client;
 import dev.sixseven.client.config.ConfigManager;
 import dev.sixseven.client.module.ModuleManager;
 import dev.sixseven.client.screen.ClickGuiScreen;
+import dev.sixseven.client.render.HudOverlay;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
@@ -26,6 +27,7 @@ public final class SixSevenClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         MODULES.registerDefaults();
+        HudOverlay.register();
         CONFIG = new ConfigManager(MODULES);
 
         KeyMapping.Category category = KeyMapping.Category.register(
