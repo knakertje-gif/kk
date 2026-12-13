@@ -10,6 +10,7 @@ import dev.sixseven.client.module.impl.DirectionHUDModule;
 import dev.sixseven.client.module.impl.CaveInspectModule;
 import dev.sixseven.client.module.impl.FPSModule;
 import dev.sixseven.client.module.impl.InventoryHUDModule;
+import dev.sixseven.client.module.impl.LightLevelModule;
 import dev.sixseven.client.module.impl.NotificationsModule;
 import dev.sixseven.client.module.impl.PlayerRadarModule;
 import dev.sixseven.client.module.impl.SpawnerFinderModule;
@@ -77,6 +78,13 @@ public final class HudOverlay {
                             .map(DirectionHUDModule.class::cast)
                             .filter(Module::isEnabled)
                             .ifPresent(module -> graphics.text(client.font, module.direction(client),
+                                    5, module.yOffset.get().intValue(), 0xFFE6D58A, true));
+
+                    SixSevenClient.MODULES.find("LightLevel")
+                            .filter(LightLevelModule.class::isInstance)
+                            .map(LightLevelModule.class::cast)
+                            .filter(Module::isEnabled)
+                            .ifPresent(module -> graphics.text(client.font, module.hudText(client),
                                     5, module.yOffset.get().intValue(), 0xFFE6D58A, true));
 
                     SixSevenClient.MODULES.find("FPS")
