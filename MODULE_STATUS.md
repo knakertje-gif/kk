@@ -14,6 +14,8 @@ Status meanings:
 | Coordinates | HUD | Implemented |
 | ArrayList | HUD | Implemented |
 | ArmorHUD | HUD | Implemented |
+| FPS | HUD | Implemented |
+| Notifications | HUD | Implemented |
 
 ## Prioritized next
 
