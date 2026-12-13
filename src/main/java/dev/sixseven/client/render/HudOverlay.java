@@ -10,6 +10,7 @@ import dev.sixseven.client.module.impl.CaveInspectModule;
 import dev.sixseven.client.module.impl.FPSModule;
 import dev.sixseven.client.module.impl.InventoryHUDModule;
 import dev.sixseven.client.module.impl.NotificationsModule;
+import dev.sixseven.client.module.impl.PlayerRadarModule;
 import dev.sixseven.client.module.impl.SpawnerFinderModule;
 import dev.sixseven.client.module.impl.StorageFinderModule;
 import dev.sixseven.client.module.impl.BlockInfoModule;
@@ -31,6 +32,19 @@ public final class HudOverlay {
                 (graphics, deltaTracker) -> {
                     Minecraft client = Minecraft.getInstance();
                     if (client.player == null || client.gui.hud.isHidden()) return;
+
+                    SixSevenClient.MODULES.find("PlayerRadar")
+                            .filter(PlayerRadarModule.class::isInstance)
+                            .map(PlayerRadarModule.class::cast)
+                            .filter(Module::isEnabled)
+                            .ifPresent(module -> {
+                                int y = 5;
+                                for (String line : module.visiblePlayers(client)) {
+                                    int x = graphics.guiWidth() - client.font.width(line) - 5;
+                                    graphics.text(client.font, line, x, y, 0xFFFFA6C9, true);
+                                    y += client.font.lineHeight + 2;
+                                }
+                            });
 
                     SixSevenClient.MODULES.find("Coordinates")
                             .filter(CoordinatesModule.class::isInstance)
