@@ -44,7 +44,7 @@ public final class HudOverlay {
                             .filter(Module::isEnabled)
                             .ifPresent(module -> {
                                 int y = radarY[0];
-                                for (String line : module.visiblePlayers(client)) {
+                                for (String line : module.visiblePlayers()) {
                                     int x = graphics.guiWidth() - client.font.width(line) - 5;
                                     graphics.text(client.font, line, x, y, 0xFFFFA6C9, true);
                                     y += client.font.lineHeight + 2;
@@ -58,7 +58,7 @@ public final class HudOverlay {
                             .filter(Module::isEnabled)
                             .ifPresent(module -> {
                                 int y = radarY[0];
-                                for (String line : module.visibleMobs(client)) {
+                                for (String line : module.visibleMobs()) {
                                     int x = graphics.guiWidth() - client.font.width(line) - 5;
                                     graphics.text(client.font, line, x, y, 0xFF9FE0A8, true);
                                     y += client.font.lineHeight + 2;
