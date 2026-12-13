@@ -46,14 +46,22 @@ public final class ClickGuiScreen extends Screen {
 
         int rowY = top + 76;
         for (Module module : SixSevenClient.MODULES.inCategory(selectedCategory)) {
+            final Module targetModule = module;
             addRenderableWidget(Button.builder(
-                    Component.literal((module.isEnabled() ? "ON  " : "OFF  ") + module.name()),
+                    Component.literal((selectedModule == module ? "> " : "") + module.name()),
                     button -> {
-                        selectedModule = module;
-                        module.toggle(Minecraft.getInstance());
+                        selectedModule = targetModule;
                         rebuildWidgets();
                     }
-            ).bounds(left + 14, rowY, 190, 20).build());
+            ).bounds(left + 14, rowY, 132, 20).build());
+
+            addRenderableWidget(Button.builder(
+                    Component.literal(module.isEnabled() ? "ON" : "OFF"),
+                    button -> {
+                        targetModule.toggle(Minecraft.getInstance());
+                        rebuildWidgets();
+                    }
+            ).bounds(left + 152, rowY, 52, 20).build());
             rowY += 25;
         }
 
