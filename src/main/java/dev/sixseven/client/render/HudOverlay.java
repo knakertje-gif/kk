@@ -5,7 +5,6 @@ import dev.sixseven.client.module.Module;
 import dev.sixseven.client.module.impl.ArrayListModule;
 import dev.sixseven.client.module.impl.ArmorHUDModule;
 import dev.sixseven.client.module.impl.CoordinatesModule;
-import dev.sixseven.client.module.impl.CustomCrosshairModule;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
@@ -48,23 +47,6 @@ public final class HudOverlay {
                                         y += client.font.lineHeight + 2;
                                     }
                                 }
-                            });
-
-                    SixSevenClient.MODULES.find("CustomCrosshair")
-                            .filter(CustomCrosshairModule.class::isInstance)
-                            .map(CustomCrosshairModule.class::cast)
-                            .filter(Module::isEnabled)
-                            .ifPresent(module -> {
-                                int cx = graphics.guiWidth() / 2;
-                                int cy = graphics.guiHeight() / 2;
-                                int size = module.size.get().intValue();
-                                int gap = module.gap.get().intValue();
-                                int thickness = module.thickness.get().intValue();
-                                int color = 0xFFFFFFFF;
-                                graphics.fill(cx - size - gap, cy, cx - gap, cy + thickness, color);
-                                graphics.fill(cx + gap, cy, cx + size + gap, cy + thickness, color);
-                                graphics.fill(cx, cy - size - gap, cx + thickness, cy - gap, color);
-                                graphics.fill(cx, cy + gap, cx + thickness, cy + size + gap, color);
                             });
 
                     ArrayListModule arrayList = SixSevenClient.MODULES.find("ArrayList")
