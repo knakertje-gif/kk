@@ -8,6 +8,8 @@ import dev.sixseven.client.module.impl.CaveInspectModule;
 import dev.sixseven.client.module.impl.FPSModule;
 import dev.sixseven.client.module.impl.NotificationsModule;
 import dev.sixseven.client.module.impl.SpawnerFinderModule;
+import dev.sixseven.client.module.impl.StorageFinderModule;
+import dev.sixseven.client.module.impl.BlockInfoModule;
 import net.minecraft.client.Minecraft;
 
 import java.util.ArrayList;
@@ -27,6 +29,8 @@ public final class ModuleManager {
         register(new CaveInspectModule());
         register(new SpawnerFinderModule());
         register(new ChunkInfoModule());
+        register(new StorageFinderModule());
+        register(new BlockInfoModule());
     }
 
     public void register(Module module) {
