@@ -81,3 +81,9 @@
 ### Potion HUD
 - Added PotionHUD with active effect names, amplifier levels and remaining durations.
 - Added configurable maximum effect count and vertical position.
+
+
+### Latest build verification
+- GitHub Actions run #134 completed successfully at commit `9ecb0f1`.
+- The build includes all 18 currently registered modules, including PotionHUD.
+- This confirms compilation only; in-game behavior has not yet been tested.
