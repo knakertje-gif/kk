@@ -5,7 +5,7 @@ Status meanings:
 - **Build verified** — compiled successfully in GitHub Actions for the recorded commit.
 - **In-game tested** — behavior checked in a running Minecraft client.
 
-## Implemented — pending fresh build / in-game testing
+## Implemented — build verified
 
 | Module | Category | Description |
 |---|---|---|
@@ -27,7 +27,7 @@ Status meanings:
 | SpawnerFinder | World | Nearby spawner locations |
 | StorageFinder | World | Nearby chests, barrels, and shulker boxes |
 
-The baseline build passed in GitHub Actions at commit `ab68042`. Later additions and GUI changes have not yet been included in a confirmed passing build. No in-game testing has been performed.
+The full current source set passed GitHub Actions at commit `5e36417` (run #122, Java 25 / Gradle 9.8.0). The subsequent commit only corrected this status document. No in-game testing has been performed.
 
 ## Next priorities
 - Render: PlayerESP, MobESP, BlockESP, Tracers, CaveFinder, ChunkFinder, Nametags.
