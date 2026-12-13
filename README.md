@@ -11,10 +11,10 @@ An independent Fabric client project targeting Minecraft 26.4.
 - Per-feature status tracking and reproducible build checks.
 
 ## Build
-Requires the JDK version required by the selected Minecraft/Fabric toolchain and Gradle wrapper (to be added once the exact toolchain is pinned).
+Requires Java 25 and Gradle 9.8.0. Minecraft 26.4 is unobfuscated, so this project uses the non-remapping Loom plugin and does not declare Yarn mappings.
 
 ```sh
-gradle build
+./gradlew build
 ```
 
 ## Current status
