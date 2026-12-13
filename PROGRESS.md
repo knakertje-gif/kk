@@ -33,3 +33,9 @@
 - Added PlayerRadar to list other currently loaded players by distance.
 - Added configurable maximum distance and result count.
 - Uses the client-side player list; it does not request or fetch remote server data.
+
+
+### Fullbright
+- Added a gamma-based Fullbright module.
+- Captures the previous gamma on enable and restores it on disable.
+- Gamma override is maintained while the module remains enabled.
