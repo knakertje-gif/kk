@@ -1,6 +1,7 @@
 package dev.sixseven.client.module;
 
 import dev.sixseven.client.setting.Setting;
+import dev.sixseven.client.notification.NotificationManager;
 import net.minecraft.client.Minecraft;
 
 import java.util.ArrayList;
@@ -39,6 +40,7 @@ public abstract class Module {
         this.enabled = enabled;
         if (enabled) onEnable(client);
         else onDisable(client);
+        NotificationManager.post(name + (enabled ? " enabled" : " disabled"), 3000);
     }
 
     public final void toggle(Minecraft client) {
