@@ -1,9 +1,11 @@
 package dev.sixseven.client.screen;
 
+import dev.sixseven.client.SixSevenClient;
 import dev.sixseven.client.module.Category;
 import dev.sixseven.client.module.Module;
-import dev.sixseven.client.module.ModuleManager;
-import dev.sixseven.client.SixSevenClient;
+import dev.sixseven.client.setting.BooleanSetting;
+import dev.sixseven.client.setting.NumberSetting;
+import dev.sixseven.client.setting.Setting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -12,8 +14,9 @@ import net.minecraft.network.chat.Component;
 
 public final class ClickGuiScreen extends Screen {
     private Category selectedCategory = Category.HUD;
+    private Module selectedModule;
     private static final int PANEL_WIDTH = 520;
-    private static final int PANEL_HEIGHT = 280;
+    private static final int PANEL_HEIGHT = 300;
 
     public ClickGuiScreen() {
         super(Component.literal("SixSeven"));
@@ -35,22 +38,35 @@ public final class ClickGuiScreen extends Screen {
             final Category target = category;
             addRenderableWidget(Button.builder(Component.literal(category.displayName()), button -> {
                 selectedCategory = target;
+                selectedModule = null;
                 rebuildWidgets();
             }).bounds(tabX, top + 36, 76, 20).build());
-            tabX += 79;
+            tabX += 82;
         }
 
-        int rowY = top + 68;
+        int rowY = top + 76;
         for (Module module : SixSevenClient.MODULES.inCategory(selectedCategory)) {
             addRenderableWidget(Button.builder(
                     Component.literal((module.isEnabled() ? "ON  " : "OFF  ") + module.name()),
                     button -> {
+                        selectedModule = module;
                         module.toggle(Minecraft.getInstance());
                         rebuildWidgets();
                     }
             ).bounds(left + 14, rowY, 190, 20).build());
-            rowY += 24;
-            if (rowY > top + PANEL_HEIGHT - 36) break;
+            rowY += 25;
+        }
+
+        if (selectedModule != null) {
+            int settingY = top + 76;
+            for (Setting<?> setting : selectedModule.settings()) {
+                String value = settingValue(setting);
+                addRenderableWidget(Button.builder(Component.literal(setting.name() + ": " + value), button -> {
+                    changeSetting(setting);
+                    rebuildWidgets();
+                }).bounds(left + 224, settingY, 270, 20).build());
+                settingY += 25;
+            }
         }
 
         addRenderableWidget(Button.builder(Component.literal("Save config"), button -> {
@@ -65,6 +81,21 @@ public final class ClickGuiScreen extends Screen {
                 .bounds(left + PANEL_WIDTH - 88, top + PANEL_HEIGHT - 30, 76, 20).build());
     }
 
+    private static String settingValue(Setting<?> setting) {
+        if (setting instanceof BooleanSetting bool) return bool.get() ? "ON" : "OFF";
+        if (setting instanceof NumberSetting number) return String.valueOf(number.get());
+        return String.valueOf(setting.get());
+    }
+
+    private static void changeSetting(Setting<?> setting) {
+        if (setting instanceof BooleanSetting bool) {
+            bool.toggle();
+        } else if (setting instanceof NumberSetting number) {
+            double next = number.get() + number.step();
+            number.set(next > number.max() ? number.min() : next);
+        }
+    }
+
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics) {
         super.extractRenderState(graphics);
@@ -75,7 +106,10 @@ public final class ClickGuiScreen extends Screen {
         if (SixSevenClient.MODULES.inCategory(selectedCategory).isEmpty()) {
             graphics.text(font, "No modules implemented in this category yet.", left + 14, top + 92, 0xFF8992A8, false);
         }
-        graphics.text(font, "O = open/close  |  Click a module to toggle", left + 14, top + PANEL_HEIGHT - 24, 0xFF8992A8, false);
+        if (selectedModule != null && selectedModule.settings().isEmpty()) {
+            graphics.text(font, "No settings for this module.", left + 224, top + 82, 0xFF8992A8, false);
+        }
+        graphics.text(font, "O = open/close", left + 14, top + PANEL_HEIGHT - 24, 0xFF8992A8, false);
     }
 
     @Override
