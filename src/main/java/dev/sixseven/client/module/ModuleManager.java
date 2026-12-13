@@ -3,7 +3,6 @@ package dev.sixseven.client.module;
 import dev.sixseven.client.module.impl.ArrayListModule;
 import dev.sixseven.client.module.impl.ArmorHUDModule;
 import dev.sixseven.client.module.impl.CoordinatesModule;
-import dev.sixseven.client.module.impl.CustomCrosshairModule;
 import net.minecraft.client.Minecraft;
 
 import java.util.ArrayList;
@@ -18,7 +17,6 @@ public final class ModuleManager {
         register(new CoordinatesModule());
         register(new ArrayListModule());
         register(new ArmorHUDModule());
-        register(new CustomCrosshairModule());
     }
 
     public void register(Module module) {
