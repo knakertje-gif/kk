@@ -10,6 +10,8 @@ import dev.sixseven.client.module.impl.CaveInspectModule;
 import dev.sixseven.client.module.impl.FPSModule;
 import dev.sixseven.client.module.impl.NotificationsModule;
 import dev.sixseven.client.module.impl.SpawnerFinderModule;
+import dev.sixseven.client.module.impl.StorageFinderModule;
+import dev.sixseven.client.module.impl.BlockInfoModule;
 import dev.sixseven.client.notification.NotificationManager;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
@@ -35,6 +37,17 @@ public final class HudOverlay {
                             .filter(Module::isEnabled)
                             .ifPresent(module -> graphics.text(client.font, module.hudText(),
                                     5, module.yOffset.get().intValue(), 0xFFFFFFFF, true));
+
+                    SixSevenClient.MODULES.find("BlockInfo")
+                            .filter(BlockInfoModule.class::isInstance)
+                            .map(BlockInfoModule.class::cast)
+                            .filter(Module::isEnabled)
+                            .ifPresent(module -> {
+                                String text = module.hudText();
+                                if (!text.isEmpty()) graphics.text(client.font, text,
+                                        5, graphics.guiHeight() - client.font.lineHeight - 5,
+                                        0xFFFFFFFF, true);
+                            });
 
                     SixSevenClient.MODULES.find("ChunkInfo")
                             .filter(ChunkInfoModule.class::isInstance)
@@ -81,6 +94,21 @@ public final class HudOverlay {
                                             distance, pos.getX(), pos.getY(), pos.getZ());
                                     y -= client.font.lineHeight + 2;
                                     graphics.text(client.font, line, 5, y, 0xFF8FE3B0, true);
+                                }
+                            });
+
+                    SixSevenClient.MODULES.find("StorageFinder")
+                            .filter(StorageFinderModule.class::isInstance)
+                            .map(StorageFinderModule.class::cast)
+                            .filter(Module::isEnabled)
+                            .ifPresent(module -> {
+                                int y = graphics.guiHeight() - 12;
+                                for (var pos : module.results()) {
+                                    double distance = Math.sqrt(pos.distSqr(client.player.blockPosition()));
+                                    String line = String.format("Storage %.0f m  %d %d %d",
+                                            distance, pos.getX(), pos.getY(), pos.getZ());
+                                    y -= client.font.lineHeight + 2;
+                                    graphics.text(client.font, line, 5, y, 0xFF91C9FF, true);
                                 }
                             });
 
