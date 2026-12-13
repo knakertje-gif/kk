@@ -14,7 +14,7 @@ public final class AutoToolModule extends Module {
 
     @Override
     protected void onEnable(Minecraft client) {
-        if (client.player != null) originalSlot = client.player.getInventory().selected;
+        if (client.player != null) originalSlot = client.player.getInventory().getSelectedSlot();
     }
 
     @Override
