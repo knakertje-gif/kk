@@ -5,9 +5,9 @@ Status meanings:
 - **Build verified** — compiled successfully in GitHub Actions for the recorded commit.
 - **In-game tested** — behavior checked in a running Minecraft client.
 
-## Build verified — in-game testing pending
+## Implemented — build verification pending
 
-All 20 modules below passed GitHub Actions run #141 (Java 25 / Gradle 9.8.0).
+All 20 modules below are implemented in source. A previous CI configuration masked Gradle failures; a successful Gradle build has not yet been confirmed.
 
 | Module | Category | Description |
 |---|---|---|
@@ -32,7 +32,7 @@ All 20 modules below passed GitHub Actions run #141 (Java 25 / Gradle 9.8.0).
 | SpawnerFinder | World | Nearby spawner locations |
 | StorageFinder | World | Nearby chests, barrels, and shulker boxes |
 
-**Verification:** GitHub Actions run #141 completed successfully for commit `f993ec2`, using Java 25 / Gradle 9.8.0. No in-game testing has been performed.
+**Verification:** Pending a successful Gradle build with corrected CI exit-code handling. No in-game testing has been performed.
 
 ## Next priorities
 - Render: PlayerESP, MobESP, BlockESP, Tracers, CaveFinder, ChunkFinder, Nametags.
