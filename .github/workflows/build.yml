@@ -27,11 +27,21 @@ jobs:
         with:
           name: build-log
           path: build.log
-      - name: Upload Fabric jars
+      - name: Upload runnable Fabric client JAR
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: sixseven-fabric-client
-          path: build/libs/*.jar
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload sources JAR separately
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sixseven-fabric-client-sources
+          path: build/libs/*-sources.jar
           if-no-files-found: error
           retention-days: 14
