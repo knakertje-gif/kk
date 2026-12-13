@@ -13,6 +13,7 @@ import dev.sixseven.client.module.impl.InventoryHUDModule;
 import dev.sixseven.client.module.impl.LightLevelModule;
 import dev.sixseven.client.module.impl.NotificationsModule;
 import dev.sixseven.client.module.impl.PlayerRadarModule;
+import dev.sixseven.client.module.impl.MobRadarModule;
 import dev.sixseven.client.module.impl.SpawnerFinderModule;
 import dev.sixseven.client.module.impl.StorageFinderModule;
 import dev.sixseven.client.module.impl.BlockInfoModule;
@@ -44,6 +45,19 @@ public final class HudOverlay {
                                 for (String line : module.visiblePlayers(client)) {
                                     int x = graphics.guiWidth() - client.font.width(line) - 5;
                                     graphics.text(client.font, line, x, y, 0xFFFFA6C9, true);
+                                    y += client.font.lineHeight + 2;
+                                }
+                            });
+
+                    SixSevenClient.MODULES.find("MobRadar")
+                            .filter(MobRadarModule.class::isInstance)
+                            .map(MobRadarModule.class::cast)
+                            .filter(Module::isEnabled)
+                            .ifPresent(module -> {
+                                int y = 5;
+                                for (String line : module.visibleMobs(client)) {
+                                    int x = graphics.guiWidth() - client.font.width(line) - 5;
+                                    graphics.text(client.font, line, x, y, 0xFF9FE0A8, true);
                                     y += client.font.lineHeight + 2;
                                 }
                             });
