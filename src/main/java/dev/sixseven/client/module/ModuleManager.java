@@ -1,6 +1,7 @@
 package dev.sixseven.client.module;
 
 import dev.sixseven.client.module.impl.ArrayListModule;
+import dev.sixseven.client.module.impl.AutoToolModule;
 import dev.sixseven.client.module.impl.ArmorHUDModule;
 import dev.sixseven.client.module.impl.CoordinatesModule;
 import dev.sixseven.client.module.impl.ChunkInfoModule;
@@ -42,6 +43,7 @@ public final class ModuleManager {
         register(new FullbrightModule());
         register(new DirectionHUDModule());
         register(new MobRadarModule());
+        register(new AutoToolModule());
         register(new LightLevelModule());
     }
 
