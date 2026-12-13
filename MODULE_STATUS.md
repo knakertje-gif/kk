@@ -19,6 +19,7 @@ Status meanings:
 | Notifications | HUD | Module toggle notifications |
 | BlockInfo | HUD | Targeted block name and coordinates |
 | InventoryHUD | HUD | Hotbar item names and counts |
+| PotionHUD | HUD | Active effect names and timers |
 | PlayerRadar | Render | Nearby player names and distances |
 | MobRadar | Render | Nearby mob names and distances |
 | Fullbright | Render | Temporarily raises client gamma |
