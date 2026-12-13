@@ -54,3 +54,8 @@
 ### Mob radar
 - Added MobRadar to list nearby loaded mobs and their distances.
 - Added configurable search radius and maximum result count.
+
+
+### AutoTool
+- Added AutoTool to select the strongest available hotbar tool for the block under the crosshair.
+- Saves the original selected slot when enabled and restores it when disabled.
